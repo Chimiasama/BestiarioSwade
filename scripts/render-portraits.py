@@ -378,13 +378,71 @@ CONTEXT_SHEETS = {
         ("book-swade_scifi-21958", "xok-xok-repair-technician", "cosmos"),
         ("book-swade_csv_livro_dos_mortais-8713", "friendly-clockwork-lab-assistant", "forge"),
     )),
+    "context-horror-urban": (3, (
+        ("book-swade_horror-13953", "modern-government-investigator", "city"),
+        ("book-swade_horror-13975", "modern-police-lieutenant", "city"),
+        ("book-swade_horror-13994", "modern-patrol-officer", "city"),
+        ("book-swade_horror-14011", "private-security-guard", "city"),
+        ("book-swade_horror-14035", "modern-swat-officer", "city"),
+        (None, None, None),
+        ("book-swade_horror-8354", "wind-up-jester-in-spring-box", "city"),
+        ("book-swade_horror-8394", "wooden-hinged-jaw-dummy", "city"),
+        ("book-swade_horror-7648", "disguised-amanojaku", "city"),
+    )),
+    "context-ray": (3, (
+        ("book-swade_scifi-16174", "airborne-fractal-ray", "cosmos"),
+        ("book-swade_scifi-16207", "airborne-thunder-ray", "storm"),
+    )),
+    "context-horror-objects": (3, (
+        ("book-swade_horror-8754", "haunted-sedan", "city"),
+        ("book-swade_horror-8806", "enchanted-screaming-skull", "crypt"),
+        ("book-swade_horror-14146", "possessed-framed-portrait", "city"),
+        ("book-swade_horror-14402", "animated-tiger-hide-rug", "crypt"),
+        ("book-swade_horror-7874", "museum-haunted-armor", "city"),
+        ("book-swade_horror-13807", "animated-animal-pelt", "crypt"),
+        ("book-swade_horror-12871", "crawling-hand", "crypt"),
+        ("book-swade_horror-10667", "possessed-field-scarecrow", "forest"),
+        ("book-swade_horror-8977", "victorian-shadow-carriage", "crypt"),
+    )),
+    "context-horror-folklore": (3, (
+        ("book-swade_horror-13497", "faceless-nopperabo", "city"),
+        ("book-swade_horror-12475", "masked-kuchisake-onna", "city"),
+        ("book-swade_horror-14204", "floating-head-rokurokubi", "crypt"),
+        ("book-swade_horror-13658", "black-eyed-visitor", "city"),
+        ("book-swade_horror-12429", "masked-shadow-judge", "crypt"),
+        ("book-swade_horror-12188", "miniature-homunculus", "crypt"),
+        ("book-swade_horror-13538", "sentient-soot-cloud", "city"),
+        ("book-swade_horror-8628", "junkyard-guard-dog", "city"),
+    )),
+    "context-horror-and-adg": (3, (
+        ("book-swade_horror-9234", "blue-demon-librarian", "crypt"),
+        ("book-swade_horror-11799", "demonic-grimoire-cover", "crypt"),
+        ("book-swade_horror-11691", "wooden-string-marionette", "crypt"),
+        ("book-swade_horror-8453", "two-legged-folklore-head", "crypt"),
+        ("book-swade_horror-13267", "corrupted-metal-guitarist", "city"),
+        ("book-swade_adg-14145", "flightless-pack-bird", "forest"),
+        ("book-swade_adg-14163", "armored-flightless-bird", "forest"),
+        ("book-swade_adg_diario_do_kui-390", "puma-with-owl-wings", "forest"),
+        ("book-swade_adg-14218", "house-cat-with-owl-wings", "forest"),
+    )),
+    "context-adg-extra": (2, (
+        ("book-swade_adg_diario_do_kui-259", "tropical-flightless-pack-bird", "forest"),
+        ("book-swade_adg_diario_do_kui-409", "tabby-with-owl-wings", "forest"),
+        ("book-swade_adg-14184", "friendly-swamp-escorpiodilo", "forest"),
+        ("book-swade_adg_diario_do_kui-307", "friendly-spotted-escorpiodilo", "forest"),
+    )),
 }
 # Some generated sheets have uneven row heights.
-CONTEXT_ROW_EDGES = {"context-variants": (0, .295, .594, 1), "context-scifi": (0, .311, .648, 1)}
+CONTEXT_ROW_EDGES = {
+    "context-variants": (0, .295, .594, 1),
+    "context-scifi": (0, .311, .648, 1),
+    "context-horror-and-adg": (0, .312, .637, 1),
+}
 CONTEXT_SUBJECTS = {
     monster_id: (subject, scene)
     for _, entries in CONTEXT_SHEETS.values()
     for monster_id, subject, scene in entries
+    if monster_id is not None
 }
 
 
@@ -438,6 +496,8 @@ def load_art(source):
             w, h = art.size
             rows = CONTEXT_ROW_EDGES.get(sheet, tuple(i / size for i in range(size + 1)))
             for i, (_, subject, _) in enumerate(entries):
+                if subject is None:
+                    continue
                 col, row = i % size, i // size
                 tiles[subject] = art.crop((
                     round((col + .018) * w / size), round((rows[row] + .006) * h),

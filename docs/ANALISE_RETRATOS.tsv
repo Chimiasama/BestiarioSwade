@@ -46,10 +46,10 @@ csv-1	Autômaton a Vapor de Combate	robot	forja	artifice, fire, venom	nome	publi
 wg-1	Capanga da Máfia de Las Vegas	gangster	cidadela		nome	public/portraits/capanga-da-mafia-de-las-vegas-ab023834df4a.webp
 sp-1	Supervilão Telecinético	masked-hero	cidade	arcane, armor, flight	tipo	public/portraits/supervilao-telecinetico-45fd30de67fe.webp
 book-swade_adg-6482	Espírito Vinculado	wisp	cripta	spirit, hunt	nome	public/portraits/espirito-vinculado-09838e1c137b.webp
-book-swade_adg-14145	Basabasa	eagle	mata	fire, flight, hunt	nome	public/portraits/basabasa-456f14eea7bc.webp
-book-swade_adg-14163	Basabasa de Guerra	eagle	mata	fire, hunt	nome	public/portraits/basabasa-de-guerra-4e65ffceb932.webp
-book-swade_adg-14184	Escorpiodilo	scorpion	mata	venom, water, armor	nome	public/portraits/escorpiodilo-fa64e428c3ae.webp
-book-swade_adg-14218	Gatoruja Doméstico	owlbear	mata	flight, hunt	nome	public/portraits/gatoruja-domestico-86838a5eaf4f.webp
+book-swade_adg-14145	Basabasa	flightless-pack-bird	mata	fire, flight, hunt	compêndio	public/portraits/basabasa-bd76d7e74864.webp
+book-swade_adg-14163	Basabasa de Guerra	armored-flightless-bird	mata	fire, hunt	compêndio	public/portraits/basabasa-de-guerra-3dc84c701299.webp
+book-swade_adg-14184	Escorpiodilo	friendly-swamp-escorpiodilo	mata	venom, water, armor	compêndio	public/portraits/escorpiodilo-f632702b7502.webp
+book-swade_adg-14218	Gatoruja Doméstico	house-cat-with-owl-wings	mata	flight, hunt	compêndio	public/portraits/gatoruja-domestico-001f14f01895.webp
 book-swade_adg-14243	Rinobisão	bison	mata		nome	public/portraits/rinobisao-596e3b0e6004.webp
 book-swade_adg-14276	Apostador Azarado	merchant	cidadela		nome	public/portraits/apostador-azarado-45b169dbfb8a.webp
 book-swade_adg-14292	Artesão	merchant	cidadela		nome	public/portraits/artesao-10f4ea07dccc.webp
@@ -67,14 +67,14 @@ book-swade_adg-14478	Espírito Raivoso	ghost	cripta	spirit, fire	nome	public/por
 book-swade_adg-14516	Fantasma	ghost	cripta	fire, spirit, water	nome	public/portraits/fantasma-a485b8ff75cb.webp
 book-swade_adg-14548	Shamni	wizard	cidadela	water, hunt, venom	nome	public/portraits/shamni-8120a43b1e5d.webp
 book-swade_adg_diario_do_kui-238	Ave de Rapina	eagle	mata	hunt, flight	nome	public/portraits/ave-de-rapina-81fd14ff08be.webp
-book-swade_adg_diario_do_kui-259	Basabasa	eagle	mata	fire, flight, hunt	nome	public/portraits/basabasa-fbc45874d420.webp
+book-swade_adg_diario_do_kui-259	Basabasa	tropical-flightless-pack-bird	mata	fire, flight, hunt	compêndio	public/portraits/basabasa-da8152ddbe8d.webp
 book-swade_adg_diario_do_kui-273	Cão	wolf	mata	hunt	nome	public/portraits/cao-6e0cae60c899.webp
-book-swade_adg_diario_do_kui-307	Escorpiodilo	scorpion	mata	venom, water, armor	nome	public/portraits/escorpiodilo-416f993c7c6e.webp
+book-swade_adg_diario_do_kui-307	Escorpiodilo	friendly-spotted-escorpiodilo	mata	venom, water, armor	compêndio	public/portraits/escorpiodilo-6521cc30ec54.webp
 book-swade_adg_diario_do_kui-340	Escorpião Gigante	scorpion	mata	venom, hunt, flora	nome	public/portraits/escorpiao-gigante-91283695d226.webp
 book-swade_adg_diario_do_kui-354	Felino	cat	mata	hunt	nome	public/portraits/felino-0ddc0308a342.webp
 book-swade_adg_diario_do_kui-366	Felino Grande	cat	mata	hunt	nome	public/portraits/felino-grande-f8c07bc1e651.webp
-book-swade_adg_diario_do_kui-390	Gatoruja	owlbear	mata	hunt, flight, flora	nome	public/portraits/gatoruja-c1805b54c148.webp
-book-swade_adg_diario_do_kui-409	Gatoruja Doméstico	owlbear	mata	flight, hunt	nome	public/portraits/gatoruja-domestico-76962e16d1e9.webp
+book-swade_adg_diario_do_kui-390	Gatoruja	puma-with-owl-wings	mata	hunt, flight, flora	compêndio	public/portraits/gatoruja-f1cf3631657c.webp
+book-swade_adg_diario_do_kui-409	Gatoruja Doméstico	tabby-with-owl-wings	mata	flight, hunt	compêndio	public/portraits/gatoruja-domestico-a58a713eef0c.webp
 book-swade_adg_diario_do_kui-420	Guaxinim	rat	mata	hunt	nome	public/portraits/guaxinim-af377a9f7eec.webp
 book-swade_adg_diario_do_kui-430	Hienas	hyena	mata	hunt	nome	public/portraits/hienas-63df5efdd33b.webp
 book-swade_adg_diario_do_kui-441	Javali	boar	mata	armor, hunt	nome	public/portraits/javali-d2d5ea4292f0.webp
@@ -630,11 +630,11 @@ book-swade_horror-5259	Guarda-costas	knight	cidadela	arcane, artifice, armor	nom
 book-swade_horror-5277	Sentinela	knight	cidadela	artifice, arcane, armor	nome	public/portraits/sentinela-f733d2ce16d6.webp
 book-swade_horror-7584	Afogado	zombie	cripta	water, venom	nome	public/portraits/afogado-5b7ddb2d7a79.webp
 book-swade_horror-7619	Algas marinhas demoníacas	plant	mata	fire, water, arcane	nome	public/portraits/algas-marinhas-demoniacas-177258b0a8bb.webp
-book-swade_horror-7648	Ama-no-jaku	ghost	cripta	water	descrição	public/portraits/ama-no-jaku-a691eceb68d0.webp
+book-swade_horror-7648	Ama-no-jaku	disguised-amanojaku	cidade	water	compêndio	public/portraits/ama-no-jaku-3321fea1c666.webp
 book-swade_horror-7718	Urso com raiva	bear	mata	water, hunt, artifice	nome	public/portraits/urso-com-raiva-24fd923896de.webp
 book-swade_horror-7795	Aniquilador de sonhos	ghost	cripta	spirit, arcane	descrição	public/portraits/aniquilador-de-sonhos-8f64a87c3b59.webp
 book-swade_horror-7822	Aranha colossal	spider-friendly	mata	hunt	revisão artística	public/portraits/aranha-colossal-0294af5258a4.webp
-book-swade_horror-7874	Armadura assombrada	haunted-armor	cripta	armor, spirit, artifice	nome	public/portraits/armadura-assombrada-88b8dbe55fbe.webp
+book-swade_horror-7874	Armadura assombrada	museum-haunted-armor	cidade	armor, spirit, artifice	compêndio	public/portraits/armadura-assombrada-29d140b4b38f.webp
 book-swade_horror-7906	Árvore negra	tree	mata	flora, fire, armor	nome	public/portraits/arvore-negra-a41251910d19.webp
 book-swade_horror-7973	Assassino em série enlouquecido	rogue	cidadela	flora	nome	public/portraits/assassino-em-serie-enlouquecido-24aef395e39f.webp
 book-swade_horror-8010	Assassino em série sobrenatural	bandit	cidadela	water, ice, flora	nome	public/portraits/assassino-em-serie-sobrenatural-df1bfb218ab0.webp
@@ -642,28 +642,28 @@ book-swade_horror-8121	Aswang	cave-alien	espaço	artifice, venom, water	nome	pub
 book-swade_horror-8181	Bando de morcegos	bat	mata	hunt, artifice	nome	public/portraits/bando-de-morcegos-1057c166509a.webp
 book-swade_horror-8250	Bando de vermes de cadáver	worm	mata	arcane, armor, hunt	nome	public/portraits/bando-de-vermes-de-cadaver-776ba2dabfcd.webp
 book-swade_horror-8299	Banshee	ghost	cripta	fire, hunt, flora	nome	public/portraits/banshee-fc83d8fc2eab.webp
-book-swade_horror-8354	Boneco de corda	puppet	cidadela	artifice, venom	nome	public/portraits/boneco-de-corda-dc9aa5813f3a.webp
-book-swade_horror-8394	Boneco de ventríloquo	puppet	cidadela	artifice, arcane, venom	nome	public/portraits/boneco-de-ventriloquo-726733ace33a.webp
+book-swade_horror-8354	Boneco de corda	wind-up-jester-in-spring-box	cidade	artifice, venom	compêndio	public/portraits/boneco-de-corda-3916b946da00.webp
+book-swade_horror-8394	Boneco de ventríloquo	wooden-hinged-jaw-dummy	cidade	artifice, arcane, venom	compêndio	public/portraits/boneco-de-ventriloquo-2634db89dc58.webp
 book-swade_horror-8432	Bruxa	sorceress	cidadela		nome	public/portraits/bruxa-6ed59a5bc198.webp
-book-swade_horror-8453	Cabeça voadora	orb	cidadela	flight, lightning, hunt	nome	public/portraits/cabeca-voadora-dce83e8db4d8.webp
+book-swade_horror-8453	Cabeça voadora	two-legged-folklore-head	cripta	flight, lightning, hunt	compêndio	public/portraits/cabeca-voadora-ac48475ec698.webp
 book-swade_horror-8497	Caçador escolhido	nomad	cidadela		nome	public/portraits/cacador-escolhido-5e21049a2314.webp
 book-swade_horror-8518	Caçador escolhido veterano	knight	cidadela		nome	public/portraits/cacador-escolhido-veterano-e0140638b227.webp
 book-swade_horror-8546	Cadáver desmembrado	zombie	cripta	hunt, flora, venom	nome	public/portraits/cadaver-desmembrado-29d4368e921a.webp
 book-swade_horror-8595	Cão Diabólico	demon	cripta	hunt	nome	public/portraits/cao-diabolico-8f3f31a99b2a.webp
-book-swade_horror-8628	Cachorro de ferro velho	wolf	mata	hunt	nome	public/portraits/cachorro-de-ferro-velho-9281a9d310be.webp
+book-swade_horror-8628	Cachorro de ferro velho	junkyard-guard-dog	cidade	hunt	compêndio	public/portraits/cachorro-de-ferro-velho-b0f22dc583f4.webp
 book-swade_horror-8661	Apanhador	ghost	cripta	spirit, hunt	descrição	public/portraits/apanhador-dc86a59a46b9.webp
 book-swade_horror-8701	Carniçal	zombie	cripta	hunt	nome	public/portraits/carnical-b9003efa712d.webp
-book-swade_horror-8754	Carro assombrado	ghost	cripta	spirit, flora, arcane	nome	public/portraits/carro-assombrado-e1fd4ac738ff.webp
-book-swade_horror-8806	Caveira gritante	skeleton	cripta	venom, flight	nome	public/portraits/caveira-gritante-29ab1a2b3d77.webp
+book-swade_horror-8754	Carro assombrado	haunted-sedan	cidade	spirit, flora, arcane	compêndio	public/portraits/carro-assombrado-3e9ae8fc5ffe.webp
+book-swade_horror-8806	Caveira gritante	enchanted-screaming-skull	cripta	venom, flight	compêndio	public/portraits/caveira-gritante-4b761e604d11.webp
 book-swade_horror-8848	Chupacabra	chupacabra	mata	flora, hunt	nome	public/portraits/chupacabra-408343deb47e.webp
 book-swade_horror-8876	Cientista louco	alchemist	tempestade	lightning	nome	public/portraits/cientista-louco-41524d3e2db2.webp
 book-swade_horror-8922	Cinzento	amphibian-alien	espaço	spirit, arcane	nome	public/portraits/cinzento-2ae26f5f3d8a.webp
-book-swade_horror-8977	Cocheiro sombrio	cowboy	cidadela	flora, arcane, hunt	nome	public/portraits/cocheiro-sombrio-603c2987552b.webp
+book-swade_horror-8977	Cocheiro sombrio	victorian-shadow-carriage	cripta	flora, arcane, hunt	compêndio	public/portraits/cocheiro-sombrio-a72e61d7f3e5.webp
 book-swade_horror-9040	Cavalos do cocheiro sombrio	horse	mata	water, armor	nome	public/portraits/cavalos-do-cocheiro-sombrio-5101779ffa26.webp
 book-swade_horror-9099	Cultista típico	wizard	cidadela		nome	public/portraits/cultista-tipico-7fe027466500.webp
 book-swade_horror-9118	Líder de culto	wizard	cidadela	arcane	descrição	public/portraits/lider-de-culto-bf903219bced.webp
 book-swade_horror-9152	Danse macabre	zombie	cripta	venom, hunt	tipo	public/portraits/danse-macabre-d0fe5549173a.webp
-book-swade_horror-9234	Bibliotecário	merchant	cidadela	venom	nome	public/portraits/bibliotecario-ad66f53fe3fa.webp
+book-swade_horror-9234	Bibliotecário	blue-demon-librarian	cripta	venom	compêndio	public/portraits/bibliotecario-85898d7164da.webp
 book-swade_horror-9269	Cão infernal	demon	cripta	fire, venom, hunt	nome	public/portraits/cao-infernal-315fe257b8fb.webp
 book-swade_horror-9353	Corcel demoníaco	demon	cripta	flora	nome	public/portraits/corcel-demoniaco-47fdb7624042.webp
 book-swade_horror-9399	Demônio atormentador	demon	cripta	hunt, flora, venom	nome	public/portraits/demonio-atormentador-365bc9caa5f5.webp
@@ -692,7 +692,7 @@ book-swade_horror-10436	Draco infernal	demon	cripta	fire, hunt, flora	nome	publi
 book-swade_horror-10506	Dragão zumbi	bone-dragon	cripta	hunt, fire, venom	nome	public/portraits/dragao-zumbi-2a8f798c4253.webp
 book-swade_horror-10589	Droide de guerra	robot	forja	artifice, venom, armor	nome	public/portraits/droide-de-guerra-7e1882ec0d10.webp
 book-swade_horror-10634	Esfolador	eagle	mata	hunt, lightning	descrição	public/portraits/esfolador-6f9ee1bf73b8.webp
-book-swade_horror-10667	Espantalho	plant	mata	artifice, fire, venom	nome	public/portraits/espantalho-c214e5d8e30e.webp
+book-swade_horror-10667	Espantalho	possessed-field-scarecrow	mata	artifice, fire, venom	compêndio	public/portraits/espantalho-3eefcfec8020.webp
 book-swade_horror-10712	Espírito da emoção	ghost	cripta	spirit	nome	public/portraits/espirito-da-emocao-34ad3f5707fe.webp
 book-swade_horror-10746	Esqueleto	skeleton	cripta	venom, hunt	nome	public/portraits/esqueleto-004764d662be.webp
 book-swade_horror-10769	Guerreiro esqueleto	skeleton	cripta	venom, hunt	nome	public/portraits/guerreiro-esqueleto-cf1b1cc9b6d8.webp
@@ -712,9 +712,9 @@ book-swade_horror-11568	Golem animalesco	golem	cidadela	fire, artifice, hunt	nom
 book-swade_horror-11604	Golem de sangue	golem	cidadela	artifice, venom	nome	public/portraits/golem-de-sangue-c0ea38bcfcc2.webp
 book-swade_horror-11642	Golem de osso	golem	cidadela	artifice, flora, venom	nome	public/portraits/golem-de-osso-44cabd1f3d0b.webp
 book-swade_horror-11666	Golem de cadáveres	golem	cidadela	artifice, venom, armor	nome	public/portraits/golem-de-cadaveres-2a3859f076f7.webp
-book-swade_horror-11691	Golem marionete	puppet	cidadela	artifice, venom, armor	nome	public/portraits/golem-marionete-ca9a637a3e3e.webp
+book-swade_horror-11691	Golem marionete	wooden-string-marionette	cripta	artifice, venom, armor	compêndio	public/portraits/golem-marionete-d7f1a705e7c2.webp
 book-swade_horror-11719	Gosma	slime	cidadela	fire, venom, water	nome	public/portraits/gosma-3355f50fd3dc.webp
-book-swade_horror-11799	Grimório vivo	golem	cidadela	arcane, artifice, hunt	tipo	public/portraits/grimorio-vivo-83aa1e50887d.webp
+book-swade_horror-11799	Grimório vivo	demonic-grimoire-cover	cripta	arcane, artifice, hunt	compêndio	public/portraits/grimorio-vivo-70afc63da8ee.webp
 book-swade_horror-11871	Guerreiro da geada	ice	geada	ice, spirit, fire	nome	public/portraits/guerreiro-da-geada-ebd5ca8be011.webp
 book-swade_horror-11941	Híbrido jacaré-leão	cat	mata	hunt, water, armor	nome	public/portraits/hibrido-jacare-leao-2677ff744775.webp
 book-swade_horror-11971	Híbrido homem-cachorro	werewolf	cidadela	hunt	nome	public/portraits/hibrido-homem-cachorro-066059df1800.webp
@@ -722,12 +722,12 @@ book-swade_horror-11993	Híbrido homem-inseto	mantis	mata	flora, arcane, hunt	no
 book-swade_horror-12018	Híbrido homem-réptil	fishfolk	abismo aquático	hunt, water, armor	nome	public/portraits/hibrido-homem-reptil-b880cad82438.webp
 book-swade_horror-12060	Homem esguio	shadow	cripta	hunt	nome	public/portraits/homem-esguio-252e37b927d1.webp
 book-swade_horror-12115	Homem sombrio	shadow	cripta	venom, spirit, arcane	nome	public/portraits/homem-sombrio-91f9d1382e5e.webp
-book-swade_horror-12188	Homúnculo	ghost	cripta	venom, flora, spirit	descrição	public/portraits/homunculo-8463bfa1d04f.webp
+book-swade_horror-12188	Homúnculo	miniature-homunculus	cripta	venom, flora, spirit	compêndio	public/portraits/homunculo-6fdb8b6ba81c.webp
 book-swade_horror-12269	Ictinita	fishfolk	abismo aquático	water, hunt, artifice	nome	public/portraits/ictinita-b22c236f7bd7.webp
 book-swade_horror-12343	Hibrído ictinita	fishfolk	abismo aquático	hunt, water, arcane	nome	public/portraits/hibrido-ictinita-be1bd335ffec.webp
 book-swade_horror-12386	Infernais	demon	cripta	arcane	nome	public/portraits/infernais-424175a99f07.webp
-book-swade_horror-12429	Juiz sombrio	skeleton	cripta	arcane, water, hunt	descrição	public/portraits/juiz-sombrio-2f131ff278b3.webp
-book-swade_horror-12475	Kuchisake-onna	zombie	cripta	flora, venom	tipo	public/portraits/kuchisake-onna-db4792218307.webp
+book-swade_horror-12429	Juiz sombrio	masked-shadow-judge	cripta	arcane, water, hunt	compêndio	public/portraits/juiz-sombrio-9e216c933fb5.webp
+book-swade_horror-12475	Kuchisake-onna	masked-kuchisake-onna	cidade	flora, venom	compêndio	public/portraits/kuchisake-onna-52066a868fd4.webp
 book-swade_horror-12529	Leanhaum-shee	vampire	cripta	arcane	descrição	public/portraits/leanhaum-shee-269d8d64420a.webp
 book-swade_horror-12602	Homem-jaguar	werewolf	cidadela	hunt	nome	public/portraits/homem-jaguar-0ff151f6e390.webp
 book-swade_horror-12619	Homem-tubarão	fishfolk	abismo aquático	water, hunt	nome	public/portraits/homem-tubarao-1da10db8a95b.webp
@@ -736,7 +736,7 @@ book-swade_horror-12690	Lich do pavor	skeleton	cripta	venom, arcane	nome	public/
 book-swade_horror-12754	Lobo	wolf	mata	hunt	nome	public/portraits/lobo-7e2bf470694c.webp
 book-swade_horror-12789	Lobo atroz	wolf	mata	flora, hunt	nome	public/portraits/lobo-atroz-3c3fd25d378c.webp
 book-swade_horror-12819	Maldição do túmulo	necromancer	cripta	flora, spirit, hunt	descrição	public/portraits/maldicao-do-tumulo-3ed43d63a201.webp
-book-swade_horror-12871	Mão rastejante	wizard	cidadela		descrição	public/portraits/mao-rastejante-d640e494fdd6.webp
+book-swade_horror-12871	Mão rastejante	crawling-hand	cripta		compêndio	public/portraits/mao-rastejante-aa1c621be4ae.webp
 book-swade_horror-12908	Monstro aquático	fishfolk	abismo aquático	water, armor, hunt	nome	public/portraits/monstro-aquatico-f41f109a259d.webp
 book-swade_horror-12952	Monstro de metal	golem	cidadela	artifice, armor, venom	tipo	public/portraits/monstro-de-metal-b0ec5363d4ba.webp
 book-swade_horror-13002	Morador do túmulo	nomad	cidadela	flora, venom, hunt	nome	public/portraits/morador-do-tumulo-622bf8f74451.webp
@@ -744,33 +744,33 @@ book-swade_horror-13057	Morcego gigante	bat	geada	ice, arcane, flight	nome	publi
 book-swade_horror-13107	Múmia lorde	mummy	cripta	fire, flora, venom	nome	public/portraits/mumia-lorde-fa0cf7d612ac.webp
 book-swade_horror-13171	Múmia guardiã	mummy	cripta	fire, venom	nome	public/portraits/mumia-guardia-9571c9f535bc.webp
 book-swade_horror-13223	Múmia de gelo/areia	mummy	geada	ice, venom, water	nome	public/portraits/mumia-de-gelo-areia-3258a2e513b7.webp
-book-swade_horror-13267	Músico corrompido	horror	cripta		cenário	public/portraits/musico-corrompido-ab53300eee19.webp
+book-swade_horror-13267	Músico corrompido	corrupted-metal-guitarist	cidade		compêndio	public/portraits/musico-corrompido-d65210f5b8d0.webp
 book-swade_horror-13316	Mutante	amphibian-alien	espaço	hunt, flora	nome	public/portraits/mutante-8217cf0cb696.webp
 book-swade_horror-13378	Nagin	ghost	cripta	venom, hunt, flora	descrição	public/portraits/nagin-fadcbcbee49b.webp
 book-swade_horror-13435	Neblina sangrenta	shadow	cripta	fire, water, artifice	nome	public/portraits/neblina-sangrenta-50c42683ee9c.webp
-book-swade_horror-13497	Noppera-bo	shadow	cripta	flora	nome	public/portraits/noppera-bo-0401add8b28a.webp
-book-swade_horror-13538	Nuvem de fumaça	air	tempestade	venom, flight	nome	public/portraits/nuvem-de-fumaca-f8afeb17468c.webp
+book-swade_horror-13497	Noppera-bo	faceless-nopperabo	cidade	flora	compêndio	public/portraits/noppera-bo-9a7d0bce5fca.webp
+book-swade_horror-13538	Nuvem de fumaça	sentient-soot-cloud	cidade	venom, flight	compêndio	public/portraits/nuvem-de-fumaca-ca83c12c4e0b.webp
 book-swade_horror-13574	Ocultista	wizard	cidadela		nome	public/portraits/ocultista-947d6bf98cef.webp
 book-swade_horror-13602	Ódio	saci	mata	spirit, artifice, hunt	descrição	public/portraits/odio-24e2219f605b.webp
-book-swade_horror-13658	Olhos negros	eye	cidadela	hunt, artifice	nome	public/portraits/olhos-negros-fc6dcf46f3bc.webp
+book-swade_horror-13658	Olhos negros	black-eyed-visitor	cidade	hunt, artifice	compêndio	public/portraits/olhos-negros-3b26fa874594.webp
 book-swade_horror-13713	Palhaço maligno	jester	cidadela	hunt	nome	public/portraits/palhaco-maligno-a852e87e4880.webp
 book-swade_horror-13755	Pé-grande	bear	mata	flora	nome	public/portraits/pe-grande-a9d3ca3c1180.webp
-book-swade_horror-13807	Pelúcias demoníacas	puppet	cidadela	artifice, hunt, venom	nome	public/portraits/pelucias-demoniacas-3391381193a0.webp
+book-swade_horror-13807	Pelúcias demoníacas	animated-animal-pelt	cripta	artifice, hunt, venom	compêndio	public/portraits/pelucias-demoniacas-47940e6d0c99.webp
 book-swade_horror-13827	Perseguidor do medo	shadow	cripta	spirit	nome	public/portraits/perseguidor-do-medo-1a01dbb93b02.webp
 book-swade_horror-13856	Planta carnívora	plant	mata	flora, armor, water	nome	public/portraits/planta-carnivora-aa6a56e008d8.webp
-book-swade_horror-13953	Agente governamental	marshal	cidadela	fire	nome	public/portraits/agente-governamental-4aa71cb161b2.webp
-book-swade_horror-13975	Tenente da polícia	knight	cidadela		nome	public/portraits/tenente-da-policia-5e65df0c2fff.webp
-book-swade_horror-13994	Policial	knight	cidadela		nome	public/portraits/policial-bc903f01a46d.webp
-book-swade_horror-14011	Segurança	knight	cidadela		descrição	public/portraits/seguranca-4c38202620e4.webp
-book-swade_horror-14035	Swat	knight	cidadela	flora	nome	public/portraits/swat-cf776669d009.webp
+book-swade_horror-13953	Agente governamental	modern-government-investigator	cidade	fire	compêndio	public/portraits/agente-governamental-c48b72860c41.webp
+book-swade_horror-13975	Tenente da polícia	modern-police-lieutenant	cidade		compêndio	public/portraits/tenente-da-policia-58d686ce64b8.webp
+book-swade_horror-13994	Policial	modern-patrol-officer	cidade		compêndio	public/portraits/policial-d90339a144b0.webp
+book-swade_horror-14011	Segurança	private-security-guard	cidade		compêndio	public/portraits/seguranca-1f8ba6298a8a.webp
+book-swade_horror-14035	Swat	modern-swat-officer	cidade	flora	compêndio	public/portraits/swat-69a9aac6809d.webp
 book-swade_horror-14059	Precursor	harpy	mata	hunt, flight	nome	public/portraits/precursor-a0181b0ba871.webp
 book-swade_horror-14100	Rake	bear	mata	hunt, flora	descrição	public/portraits/rake-c0584813406f.webp
-book-swade_horror-14146	Retrato assombrado	ghost	cripta	spirit, fire, arcane	nome	public/portraits/retrato-assombrado-7dc8344d5faa.webp
-book-swade_horror-14204	Rokurokubi	horror	cripta	flight, hunt	cenário	public/portraits/rokurokubi-414405d7a2ad.webp
+book-swade_horror-14146	Retrato assombrado	possessed-framed-portrait	cidade	spirit, fire, arcane	compêndio	public/portraits/retrato-assombrado-95a12954c560.webp
+book-swade_horror-14204	Rokurokubi	floating-head-rokurokubi	cripta	flight, hunt	compêndio	public/portraits/rokurokubi-db3ca7ca8503.webp
 book-swade_horror-14258	Sanguessuga gigante	leech	abismo aquático	flora, venom, water	nome	public/portraits/sanguessuga-gigante-23fd4982bb68.webp
 book-swade_horror-14302	Sombra assassina	shadow	cripta	flora, spirit	nome	public/portraits/sombra-assassina-d65df9c830e8.webp
 book-swade_horror-14370	Sonho maligno	jester	cidadela	arcane	descrição	public/portraits/sonho-maligno-f348d05ff5e3.webp
-book-swade_horror-14402	Tapete demoníaco	demon	cripta	artifice, hunt, flora	nome	public/portraits/tapete-demoniaco-171161914987.webp
+book-swade_horror-14402	Tapete demoníaco	animated-tiger-hide-rug	cripta	artifice, hunt, flora	compêndio	public/portraits/tapete-demoniaco-76dfde8d81aa.webp
 book-swade_horror-14430	Topiária viva	tree	mata	artifice, flora, venom	nome	public/portraits/topiaria-viva-d4a437f2b7c8.webp
 book-swade_horror-14456	U’tlun’ta	ogre	cidadela	armor	descrição	public/portraits/utlunta-3a599e4d3e0b.webp
 book-swade_horror-14514	Vampiro jovem	vampire	cripta	water, hunt, fire	nome	public/portraits/vampiro-jovem-1df2d0cc524f.webp
@@ -844,8 +844,8 @@ book-swade_scifi-16023	Aquariano	fishfolk	abismo aquático	water, venom	nome	pub
 book-swade_scifi-16065	Aranha de osso	spider-friendly	espaço	armor, hunt	revisão artística	public/portraits/aranha-de-osso-9785d59cfb4f.webp
 book-swade_scifi-16094	Aranha-morcego	spider-friendly	espaço	flight, hunt, venom	revisão artística	public/portraits/aranha-morcego-aa249708a85d.webp
 book-swade_scifi-16142	Arbusto-agulha	cactus	espaço	flora, venom, armor	nome	public/portraits/arbusto-agulha-8ac4dee7cc6c.webp
-book-swade_scifi-16174	Arraia fractal	anglerfish	abismo aquático	water, flight, fire	nome	public/portraits/arraia-fractal-aa1104464998.webp
-book-swade_scifi-16207	Arraia-trovão	anglerfish	abismo aquático	lightning, flight, water	nome	public/portraits/arraia-trovao-9fe54f32f735.webp
+book-swade_scifi-16174	Arraia fractal	airborne-fractal-ray	espaço	water, flight, fire	compêndio	public/portraits/arraia-fractal-309912bcbd3e.webp
+book-swade_scifi-16207	Arraia-trovão	airborne-thunder-ray	tempestade	lightning, flight, water	compêndio	public/portraits/arraia-trovao-f710c6b54078.webp
 book-swade_scifi-16234	Árvore-lança	tree	espaço	flora, armor, venom	nome	public/portraits/arvore-lanca-df68b9c20b66.webp
 book-swade_scifi-16267	Assassino	rogue	espaço		nome	public/portraits/assassino-907a700ece53.webp
 book-swade_scifi-16285	Mestre assassino	rogue	espaço		nome	public/portraits/mestre-assassino-5ba5ab258dbf.webp
