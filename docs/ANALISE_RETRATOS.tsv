@@ -252,14 +252,14 @@ book-swade_csv_livro_do_criador-2617	Mago Demônio	demon	cripta	arcane	nome	publ
 book-swade_csv_livro_do_criador-2646	Atirador da Força Expedicionária	woman-guard	cidadela		nome	public/portraits/atirador-da-forca-expedicionaria-68f0e66d0d00.webp
 book-swade_csv_livro_do_criador-2662	Guerreiro da Força Expedicionária	woman-guard	cidadela		nome	public/portraits/guerreiro-da-forca-expedicionaria-49f85c53d309.webp
 book-swade_csv_livro_do_criador-2682	Oficial da Força Expedicionária	knight	cidadela		nome	public/portraits/oficial-da-forca-expedicionaria-f6e48481c6a0.webp
-book-swade_csv_livro_do_criador-2703	Tecnomago da Força Expedicionária	wizard	cidadela		nome	public/portraits/tecnomago-da-forca-expedicionaria-52b1ea610522.webp
+book-swade_csv_livro_do_criador-2703	Tecnomago da Força Expedicionária	expedition-technomage	forja		compêndio	public/portraits/tecnomago-da-forca-expedicionaria-74a8575e44d0.webp
 book-swade_csv_livro_do_criador-2736	Guardas	knight	cidadela	artifice, armor, fire	nome	public/portraits/guardas-502f4e2c0066.webp
 book-swade_csv_livro_do_criador-2757	Policial de Patrulha	knight	cidadela		nome	public/portraits/policial-de-patrulha-f6273314a1c3.webp
 book-swade_csv_livro_do_criador-2827	Aves de Stymphalian	eagle	mata	artifice, flight, armor	nome	public/portraits/aves-de-stymphalian-43c2c2811cb1.webp
-book-swade_csv_livro_do_criador-2872	Centurião Ancestral	robot	forja	artifice, armor	tipo	public/portraits/centuriao-ancestral-01ba0b7a37dc.webp
+book-swade_csv_livro_do_criador-2872	Centurião Ancestral	clockwork-centurion	forja	artifice, armor	compêndio	public/portraits/centuriao-ancestral-b4b76b35d23f.webp
 book-swade_csv_livro_do_criador-2907	Colosso	golem	cidadela	artifice, armor	nome	public/portraits/colosso-e1f8ab5f6720.webp
 book-swade_csv_livro_do_criador-2965	Estátua Viva	haunted-armor	cripta	artifice, fire, armor	nome	public/portraits/estatua-viva-f6899060a433.webp
-book-swade_csv_livro_do_criador-3013	Guerreiro Ancestral	knight	cidadela	artifice, armor	nome	public/portraits/guerreiro-ancestral-1ca6b11722c5.webp
+book-swade_csv_livro_do_criador-3013	Guerreiro Ancestral	clockwork-greek-hoplite	forja	artifice, armor	compêndio	public/portraits/guerreiro-ancestral-d5cac0c66452.webp
 book-swade_csv_livro_do_criador-3046	Sentinela do Templo	woman-guard	cidadela	artifice, flight, fire	nome	public/portraits/sentinela-do-templo-a34be9a13070.webp
 book-swade_csv_livro_do_criador-3093	Guerreiro Homo Odonatus	knight	cidadela	armor	nome	public/portraits/guerreiro-homo-odonatus-a731a5a7b5bf.webp
 book-swade_csv_livro_do_criador-3119	Xamã Homo Odonatus	shaman	cidadela	arcane, armor	nome	public/portraits/xama-homo-odonatus-3a6bcaab7010.webp
@@ -272,10 +272,10 @@ book-swade_csv_livro_do_criador-7875	Fantasma de Mary Rouge	ghost	cripta	fire, w
 book-swade_csv_livro_do_criador-7943	Fantasma de Anna Norman	ghost	cripta	water, artifice, arcane	nome	public/portraits/fantasma-de-anna-norman-114d2f85848f.webp
 book-swade_csv_livro_do_criador-8020	Fantasma de Peter Alekseev	ghost	cripta	artifice, arcane	nome	public/portraits/fantasma-de-peter-alekseev-85fb291ef03a.webp
 book-swade_csv_livro_do_criador-8087	Fantasma de Jiří Novak	ghost	cripta	arcane, fire, water	nome	public/portraits/fantasma-de-jiri-novak-e9a670bd3c25.webp
-book-swade_csv_livro_dos_mortais-8713	Anansi — Assistente Universal	metal-beetle	forja	artifice, armor	nome	public/portraits/anansi-assistente-universal-0c2cd6b71385.webp
-book-swade_csv_livro_dos_mortais-8733	Hanuman — Autômato de Combate	robot	forja	artifice, armor, hunt	nome	public/portraits/hanuman-automato-de-combate-80661e4066d7.webp
-book-swade_csv_livro_dos_mortais-8778	Hugin — Pássaro Mecânico	metal-beetle	forja	artifice, hunt, flora	nome	public/portraits/hugin-passaro-mecanico-ff70ea51c3fe.webp
-book-swade_csv_livro_dos_mortais-8823	Sleipnir — Cavalo Mecânico	robot	forja	artifice, armor	nome	public/portraits/sleipnir-cavalo-mecanico-1a33e1275265.webp
+book-swade_csv_livro_dos_mortais-8713	Anansi — Assistente Universal	friendly-clockwork-lab-assistant	forja	artifice, armor	compêndio	public/portraits/anansi-assistente-universal-3fa8a98cb6f8.webp
+book-swade_csv_livro_dos_mortais-8733	Hanuman — Autômato de Combate	clockwork-gorilla	forja	artifice, armor, hunt	compêndio	public/portraits/hanuman-automato-de-combate-7986d4427566.webp
+book-swade_csv_livro_dos_mortais-8778	Hugin — Pássaro Mecânico	clockwork-spy-raven	forja	artifice, hunt, flora	compêndio	public/portraits/hugin-passaro-mecanico-64ab4e13b5a4.webp
+book-swade_csv_livro_dos_mortais-8823	Sleipnir — Cavalo Mecânico	clockwork-horse	forja	artifice, armor	compêndio	public/portraits/sleipnir-cavalo-mecanico-47a6b0f5e59a.webp
 book-swade_deadlands-12098	Búfalo (bisão)	bison	deserto		nome	public/portraits/bufalo-bisao-5e2c8a6b5a5a.webp
 book-swade_deadlands-12117	Coiote	wolf	deserto	hunt	nome	public/portraits/coiote-43336a5d0060.webp
 book-swade_deadlands-12138	Escorpião	scorpion	deserto	venom	nome	public/portraits/escorpiao-c7b8c6807f5e.webp
@@ -503,10 +503,10 @@ book-swade_fantasia-17784	Goblin montador de worg	wolf	mata	fire	nome	public/por
 book-swade_fantasia-17818	Golem de carne	frankenstein	cidadela	artifice, venom, armor	nome	public/portraits/golem-de-carne-ddd4147d0f37.webp
 book-swade_fantasia-17847	Golem de lava	lava-golem	chamas	fire, artifice, venom	nome	public/portraits/golem-de-lava-1ae0f2a1dc05.webp
 book-swade_fantasia-17884	Golem de metal	golem	cidadela	artifice, venom, armor	nome	public/portraits/golem-de-metal-ba51d78c845c.webp
-book-swade_fantasia-17915	Golem de osso	golem	cidadela	artifice, venom	nome	public/portraits/golem-de-osso-3ea4c1ddbc00.webp
-book-swade_fantasia-17944	Golem de palha	golem	cidadela	fire, artifice, venom	nome	public/portraits/golem-de-palha-311fcc72b07e.webp
+book-swade_fantasia-17915	Golem de osso	four-armed-bone-golem	cripta	artifice, venom	compêndio	public/portraits/golem-de-osso-07e1e19604b2.webp
+book-swade_fantasia-17944	Golem de palha	straw-golem	mata	fire, artifice, venom	compêndio	public/portraits/golem-de-palha-53205bfd4669.webp
 book-swade_fantasia-17969	Golem de pedra	golem	cidadela	artifice, venom, armor	nome	public/portraits/golem-de-pedra-115b33e9f0fd.webp
-book-swade_fantasia-17996	Golem de vidro	golem	cidadela	artifice, armor, venom	nome	public/portraits/golem-de-vidro-de37141d7c86.webp
+book-swade_fantasia-17996	Golem de vidro	stained-glass-golem	cidadela	artifice, armor, venom	compêndio	public/portraits/golem-de-vidro-4f40f57e9f9d.webp
 book-swade_fantasia-18046	Limo	slime	cidadela	armor, venom, water	nome	public/portraits/limo-5d9cb7d92c9d.webp
 book-swade_fantasia-18103	Cubo gelatinoso	slime	cidadela	venom, lightning, artifice	nome	public/portraits/cubo-gelatinoso-7bc418b38ff5.webp
 book-swade_fantasia-18148	Grifo	griffin	mata	hunt, flight	nome	public/portraits/grifo-97caf6033224.webp
@@ -827,7 +827,7 @@ book-swade_pathfinder_basico-19483	Urso	bear	mata	hunt, armor	nome	public/portra
 book-swade_pathfinder_basico-19500	Zumbi humano	zombie	cripta	hunt	nome	public/portraits/zumbi-humano-bb1a88a995bd.webp
 book-swade_scifi-9304	Robô diplomata	service-robot	espaço		nome	public/portraits/robo-diplomata-4bba638c2734.webp
 book-swade_scifi-9325	Robô engenheiro	service-robot	espaço	hunt	nome	public/portraits/robo-engenheiro-4ec6c974f80a.webp
-book-swade_scifi-9353	Robô de guerra	robot	espaço	flora, armor	nome	public/portraits/robo-de-guerra-274ec80a02c6.webp
+book-swade_scifi-9353	Robô de guerra	gatling-war-robot	espaço	flora, armor	compêndio	public/portraits/robo-de-guerra-c23c2abb811f.webp
 book-swade_scifi-9377	Robô médico	service-robot	espaço		nome	public/portraits/robo-medico-c6bd1abcf979.webp
 book-swade_scifi-9401	Robô de prazer	service-robot	espaço		nome	public/portraits/robo-de-prazer-1e40f971e3d8.webp
 book-swade_scifi-9422	Robô sentinela	robot	espaço	armor, flight	nome	public/portraits/robo-sentinela-573207bc05ed.webp
@@ -836,9 +836,9 @@ book-swade_scifi-14234	Assistente	robot	espaço	artifice, venom, hunt	nome	publi
 book-swade_scifi-14247	Guarda-costas	soldier	espaço	arcane, artifice, armor	nome	public/portraits/guarda-costas-04e9fa8313d6.webp
 book-swade_scifi-14273	Sentinela	soldier	espaço	artifice, armor	nome	public/portraits/sentinela-0d0ea7442a74.webp
 book-swade_scifi-15861	Agarrador	spider-friendly	espaço	hunt	revisão artística	public/portraits/agarrador-582989d7d96c.webp
-book-swade_scifi-15893	Agente da lei	marshal	espaço		nome	public/portraits/agente-da-lei-f24568574c1d.webp
-book-swade_scifi-15929	Amplificador psíquico	horror	cripta	arcane, artifice	descrição	public/portraits/amplificador-psiquico-016a86644e70.webp
-book-swade_scifi-15959	Anão espacial	dwarf	espaço		nome	public/portraits/anao-espacial-3ccc8781cb2e.webp
+book-swade_scifi-15893	Agente da lei	space-law-officer	espaço		compêndio	public/portraits/agente-da-lei-9cdda85701b4.webp
+book-swade_scifi-15929	Amplificador psíquico	psionic-squid-parasite	espaço	arcane, artifice	compêndio	public/portraits/amplificador-psiquico-3bc15d8a569b.webp
+book-swade_scifi-15959	Anão espacial	space-dwarf-miner	espaço		compêndio	public/portraits/anao-espacial-1dc9e121840a.webp
 book-swade_scifi-15995	Apex	amphibian-alien	tempestade	lightning, armor, hunt	nome	public/portraits/apex-228c0e7434df.webp
 book-swade_scifi-16023	Aquariano	fishfolk	abismo aquático	water, venom	nome	public/portraits/aquariano-199a85490a5b.webp
 book-swade_scifi-16065	Aranha de osso	spider-friendly	espaço	armor, hunt	revisão artística	public/portraits/aranha-de-osso-9785d59cfb4f.webp
@@ -857,14 +857,14 @@ book-swade_scifi-16606	Boca-de-areia	worm	espaço	hunt, armor	nome	public/portra
 book-swade_scifi-16647	Bocarra	crocodile	abismo aquático	hunt, armor	nome	public/portraits/bocarra-2fdf4b745069.webp
 book-swade_scifi-16688	Caçador Guerreiro	soldier	espaço	armor, hunt	nome	public/portraits/cacador-guerreiro-fa0292085d7e.webp
 book-swade_scifi-16713	Caçador Rainha	queen	espaço	hunt, armor	nome	public/portraits/cacador-rainha-2795c1ce3275.webp
-book-swade_scifi-16744	Caçador de recompensas	nomad	espaço		nome	public/portraits/cacador-de-recompensas-0e48d46a33c3.webp
-book-swade_scifi-16764	Caçador de recompensas de elite	nomad	espaço		nome	public/portraits/cacador-de-recompensas-de-elite-310693cefc65.webp
+book-swade_scifi-16744	Caçador de recompensas	space-bounty-hunter	espaço		compêndio	public/portraits/cacador-de-recompensas-9d05dc4e5895.webp
+book-swade_scifi-16764	Caçador de recompensas de elite	elite-space-bounty-hunter	espaço		compêndio	public/portraits/cacador-de-recompensas-de-elite-75973270424e.webp
 book-swade_scifi-16793	Capanga	rogue	espaço		nome	public/portraits/capanga-f8bc550781ee.webp
 book-swade_scifi-16811	Caranguejo-omega	crab	abismo aquático	armor, hunt, water	nome	public/portraits/caranguejo-omega-7f408997f221.webp
-book-swade_scifi-16834	Caubói espacial	marshal	espaço	flora	nome	public/portraits/cauboi-espacial-c21fc3c85839.webp
+book-swade_scifi-16834	Caubói espacial	space-cowboy-powered-whip	deserto	flora	compêndio	public/portraits/cauboi-espacial-f37602f36469.webp
 book-swade_scifi-16867	Cauda-mola	werewolf	espaço	hunt, arcane, artifice	descrição	public/portraits/cauda-mola-7427491280a4.webp
-book-swade_scifi-16896	Adepto cavaleiro psíquico	soldier	espaço	arcane	nome	public/portraits/adepto-cavaleiro-psiquico-fe5ba26bf66a.webp
-book-swade_scifi-16916	Mestre cavaleiro psíquico	soldier	espaço	arcane	nome	public/portraits/mestre-cavaleiro-psiquico-9fbc60bd92c1.webp
+book-swade_scifi-16896	Adepto cavaleiro psíquico	psionic-knight-adept	espaço	arcane	compêndio	public/portraits/adepto-cavaleiro-psiquico-19ca8b5e2031.webp
+book-swade_scifi-16916	Mestre cavaleiro psíquico	psionic-knight-master	espaço	arcane	compêndio	public/portraits/mestre-cavaleiro-psiquico-bc92111b550a.webp
 book-swade_scifi-16963	Cérebro	orb	espaço		nome	public/portraits/cerebro-d189d9c1e4d4.webp
 book-swade_scifi-17003	Cibercão	cyborg	espaço	fire, armor, hunt	nome	public/portraits/cibercao-f5f7fa59991a.webp
 book-swade_scifi-17034	Cidadão	merchant	espaço		nome	public/portraits/cidadao-5570d1016067.webp
@@ -883,7 +883,7 @@ book-swade_scifi-17437	Decapitador	ape	espaço		descrição	public/portraits/dec
 book-swade_scifi-17462	Destruidor	lizard	espaço	hunt	descrição	public/portraits/destruidor-7dc138bf2cc1.webp
 book-swade_scifi-17507	Devastador	cave-alien	espaço	artifice, arcane	cenário	public/portraits/devastador-84dece323432.webp
 book-swade_scifi-17557	Devorador de cérebro	horror	cripta	venom, armor, hunt	nome	public/portraits/devorador-de-cerebro-c9c26ea7611b.webp
-book-swade_scifi-17607	Devorador psíquico	horror	cripta	arcane	nome	public/portraits/devorador-psiquico-9adb5b58a79e.webp
+book-swade_scifi-17607	Devorador psíquico	psionic-slug	espaço	arcane	compêndio	public/portraits/devorador-psiquico-11b434616e6e.webp
 book-swade_scifi-17629	Diplomata/político	merchant	espaço		nome	public/portraits/diplomata-politico-3aaf5a968c12.webp
 book-swade_scifi-17658	Boomer	lizard	espaço	fire, artifice, armor	nome	public/portraits/boomer-9674f4e30545.webp
 book-swade_scifi-17679	Dragão da fumaça	dragon	espaço	venom, hunt, armor	nome	public/portraits/dragao-da-fumaca-e506e96aea0e.webp
@@ -896,9 +896,9 @@ book-swade_scifi-17935	Elemental atômico	fire	chamas	fire, venom, spirit	nome	p
 book-swade_scifi-18011	Elemental de luz	wisp	cripta	venom, arcane, flight	nome	public/portraits/elemental-de-luz-2fd847ef4570.webp
 book-swade_scifi-18066	Elemental de plasma	fire	chamas	fire, venom, lightning	nome	public/portraits/elemental-de-plasma-5cb408cecc1d.webp
 book-swade_scifi-18131	Elemental do tempo	air	tempestade	venom, spirit	nome	public/portraits/elemental-do-tempo-d6e4d3163071.webp
-book-swade_scifi-18208	Elfo espacial	elf	espaço	arcane	nome	public/portraits/elfo-espacial-f56deb905960.webp
-book-swade_scifi-18256	Eliminador MK I	robot	espaço	artifice, venom, armor	nome	public/portraits/eliminador-mk-i-8c13fafe9107.webp
-book-swade_scifi-18302	Eliminador MK II	robot	espaço	artifice, fire, venom	nome	public/portraits/eliminador-mk-ii-458f16219e47.webp
+book-swade_scifi-18208	Elfo espacial	space-elf-force-sword	espaço	arcane	compêndio	public/portraits/elfo-espacial-4132aaa4181f.webp
+book-swade_scifi-18256	Eliminador MK I	skeletal-eliminator	espaço	artifice, venom, armor	compêndio	public/portraits/eliminador-mk-i-9cd927d53cd2.webp
+book-swade_scifi-18302	Eliminador MK II	liquid-metal-eliminator	espaço	artifice, fire, venom	compêndio	public/portraits/eliminador-mk-ii-104daee08c67.webp
 book-swade_scifi-18364	Emotor	ape	espaço	arcane, flora	nome	public/portraits/emotor-b646390c8676.webp
 book-swade_scifi-18439	Empalador	alien	espaço	hunt, armor	cenário	public/portraits/empalador-a17f782987bb.webp
 book-swade_scifi-18474	Empalador-eriçado	cave-alien	espaço	hunt, flora	cenário	public/portraits/empalador-ericado-ef9a1d915c7e.webp
@@ -945,7 +945,7 @@ book-swade_scifi-20105	Neocachorro	wolf	espaço	hunt	nome	public/portraits/neoca
 book-swade_scifi-20126	Neochimpanzé	ape	espaço	hunt	nome	public/portraits/neochimpanze-47921c98e11c.webp
 book-swade_scifi-20167	Neogolfinho	anglerfish	abismo aquático	water, arcane	nome	public/portraits/neogolfinho-8d2c7e08b899.webp
 book-swade_scifi-20230	Nuvem neural	orb	espaço		nome	public/portraits/nuvem-neural-e4522bc041e3.webp
-book-swade_scifi-20269	Oráculo	wizard	espaço	arcane	nome	public/portraits/oraculo-2ac949fd7451.webp
+book-swade_scifi-20269	Oráculo	extraterrestrial-oracle	espaço	arcane	compêndio	public/portraits/oraculo-b2ce33ebe2b4.webp
 book-swade_scifi-20296	Ortocone	crab	abismo aquático	hunt, water, armor	nome	public/portraits/ortocone-dc480e711ac5.webp
 book-swade_scifi-20333	Parasita de sucata	cave-alien	espaço	hunt, armor	nome	public/portraits/parasita-de-sucata-947853eef1bf.webp
 book-swade_scifi-20376	Pássaro-pêndulo	eagle	espaço	hunt, armor, flight	nome	public/portraits/passaro-pendulo-a95a49d4e6a3.webp
@@ -961,7 +961,7 @@ book-swade_scifi-20657	Tripulação pirata	rogue	espaço		nome	public/portraits/
 book-swade_scifi-20681	Pisoteador	bison	espaço	armor, flora, arcane	descrição	public/portraits/pisoteador-6b4eeda751a9.webp
 book-swade_scifi-20749	Simulacros	robot	espaço		nome	public/portraits/simulacros-46501ef4fcc3.webp
 book-swade_scifi-20787	Possessor	zombie	cripta	spirit, fire, venom	nome	public/portraits/possessor-bcc8460b1e3b.webp
-book-swade_scifi-20829	Psionista	wizard	espaço	arcane	nome	public/portraits/psionista-b37e34bdee2c.webp
+book-swade_scifi-20829	Psionista	armored-psionist	espaço	arcane	compêndio	public/portraits/psionista-688976d5818a.webp
 book-swade_scifi-20869	Quadrapus	octopus	abismo aquático	hunt, flight	nome	public/portraits/quadrapus-223625cd1e4f.webp
 book-swade_scifi-20893	Quadroide	soldier	espaço		descrição	public/portraits/quadroide-8e756f69d969.webp
 book-swade_scifi-20939	Quatha	bison	espaço	armor, hunt	descrição	public/portraits/quatha-d7f7d4d2dbda.webp
@@ -972,7 +972,7 @@ book-swade_scifi-21060	Sanguessuga de energia	leech	abismo aquático	lightning, 
 book-swade_scifi-21104	Sapo mucoso	frog	espaço	water, hunt, fire	nome	public/portraits/sapo-mucoso-cc4008bfe2b0.webp
 book-swade_scifi-21184	Sáurio	lizard	espaço	fire, armor, hunt	nome	public/portraits/saurio-1c6544292bc1.webp
 book-swade_scifi-21225	Setneru	lamia	espaço		nome	public/portraits/setneru-ad561c95351e.webp
-book-swade_scifi-21247	Fuzileiro naval	soldier	espaço		nome	public/portraits/fuzileiro-naval-2de01fff1b2f.webp
+book-swade_scifi-21247	Fuzileiro naval	armored-space-marine	espaço		compêndio	public/portraits/fuzileiro-naval-63e63be18aab.webp
 book-swade_scifi-21268	Oficial	soldier	espaço		nome	public/portraits/oficial-e047a32aea50.webp
 book-swade_scifi-21287	Soldado raso	soldier	espaço		nome	public/portraits/soldado-raso-f15710b0514a.webp
 book-swade_scifi-21310	Stannion	cat	espaço	hunt, armor	descrição	public/portraits/stannion-3cb6539a51b5.webp
@@ -985,14 +985,14 @@ book-swade_scifi-21519	Capitão	soldier	espaço		nome	public/portraits/capitao-2
 book-swade_scifi-21566	Engenheiro	alchemist	espaço		nome	public/portraits/engenheiro-da9accdabfaf.webp
 book-swade_scifi-21585	Oficial médico	soldier	espaço		nome	public/portraits/oficial-medico-6fa38a2c79e3.webp
 book-swade_scifi-21602	Piloto/navegador	pilot	espaço		nome	public/portraits/piloto-navegador-3a10f6e8bb8e.webp
-book-swade_scifi-21616	Tripulação	nomad	espaço		nome	public/portraits/tripulacao-24fdd3b78543.webp
+book-swade_scifi-21616	Tripulação	starship-crew-technician	espaço		compêndio	public/portraits/tripulacao-f6d74d25d600.webp
 book-swade_scifi-21640	Uslen	worm	espaço	venom, armor	descrição	public/portraits/uslen-7c1ce8b120c3.webp
 book-swade_scifi-21687	Vazio	shadow	cripta	flora, artifice, arcane	nome	public/portraits/vazio-abf29b8c08a5.webp
 book-swade_scifi-21767	Verme-da-morte	worm	tempestade	lightning, armor, hunt	nome	public/portraits/verme-da-morte-429950f7271a.webp
 book-swade_scifi-21835	Verme do espaço profundo	worm	espaço	armor, hunt	nome	public/portraits/verme-do-espaco-profundo-62ad7d6e7457.webp
 book-swade_scifi-21899	Verme cuspidor	worm	espaço	venom, hunt, flora	nome	public/portraits/verme-cuspidor-01025ad980ff.webp
 book-swade_scifi-21923	Xerin	cave-alien	espaço	venom	nome	public/portraits/xerin-b4c109c8bc77.webp
-book-swade_scifi-21958	Xok-xok	service-robot	espaço		descrição	public/portraits/xok-xok-26bb27d70500.webp
+book-swade_scifi-21958	Xok-xok	xok-xok-repair-technician	espaço		compêndio	public/portraits/xok-xok-f87dc38c4a5e.webp
 book-swade_scifi-21991	Yeti	ice	geada	fire, ice, armor	nome	public/portraits/yeti-c14dd2ce06d0.webp
 book-swade_scifi-22044	Horrornauta	zombie	cripta	venom, hunt	tipo	public/portraits/horrornauta-f6bac952c5c1.webp
 book-swade_scifi-22082	Parasita zumbi	zombie	cripta	flora, venom, hunt	nome	public/portraits/parasita-zumbi-9fba3804dc72.webp
@@ -1001,8 +1001,8 @@ book-swade_scifi-22183	Assimilador autarca	robot	espaço	artifice, venom	tipo	pu
 book-swade_scifi-22279	Setneru machimoi	soldier	espaço	flora, flight	descrição	public/portraits/setneru-machimoi-707a988a8627.webp
 book-swade_scifi-22419	Lorde supremo da legião	demon	cripta	hunt, armor, flora	descrição	public/portraits/lorde-supremo-da-legiao-7a7f66d66a6f.webp
 book-swade_scifi-22581	Escravagista rigeliano	cave-alien	espaço	water, armor, hunt	cenário	public/portraits/escravagista-rigeliano-50bd3925fb68.webp
-book-swade_scifi-22650	Garra tazaniana	nomad	espaço	hunt	descrição	public/portraits/garra-tazaniana-07f59b2168fa.webp
-book-swade_scifi-22677	Oficial tazaniano	soldier	espaço	hunt	nome	public/portraits/oficial-tazaniano-80b7ba2cfc8f.webp
+book-swade_scifi-22650	Garra tazaniana	tazanian-lion-infantry	espaço	hunt	compêndio	public/portraits/garra-tazaniana-588d96da9a27.webp
+book-swade_scifi-22677	Oficial tazaniano	tazanian-lion-officer	espaço	hunt	compêndio	public/portraits/oficial-tazaniano-9ed03230be23.webp
 book-swade_superpoderes-7070	Servo	nomad	cidade		nome	public/portraits/servo-4ebf9a6578a1.webp
 book-swade_superpoderes-8262	Atlante	fishfolk	abismo aquático	water, fire, armor	nome	public/portraits/atlante-ea6b250fb367.webp
 book-swade_superpoderes-8307	Fuzileiro atlante	fishfolk	abismo aquático	water	nome	public/portraits/fuzileiro-atlante-d2ca5bf71169.webp

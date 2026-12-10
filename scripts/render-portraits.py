@@ -335,6 +335,59 @@ def infer(monster):
 REVISED_PORTRAITS = ("curupira-revised", "fofao-revised", "spider-friendly")
 
 
+# Artwork for specific fichas, keyed by source ID so names shared by other
+# books (such as Anão and Anão espacial) retain their own visual identity.
+CONTEXT_SHEETS = {
+    "context-scifi": (3, (
+        ("book-swade_scifi-15959", "space-dwarf-miner", "cosmos"),
+        ("book-swade_scifi-16896", "psionic-knight-adept", "cosmos"),
+        ("book-swade_scifi-16916", "psionic-knight-master", "cosmos"),
+        ("book-swade_scifi-18208", "space-elf-force-sword", "cosmos"),
+        ("book-swade_scifi-16834", "space-cowboy-powered-whip", "desert"),
+        ("book-swade_scifi-17607", "psionic-slug", "cosmos"),
+        ("book-swade_scifi-15929", "psionic-squid-parasite", "cosmos"),
+        ("book-swade_scifi-9353", "gatling-war-robot", "cosmos"),
+        ("book-swade_scifi-21247", "armored-space-marine", "cosmos"),
+    )),
+    "context-vapor": (2, (
+        ("book-swade_csv_livro_do_criador-2872", "clockwork-centurion", "forge"),
+        ("book-swade_csv_livro_do_criador-2703", "expedition-technomage", "forge"),
+        ("book-swade_csv_livro_dos_mortais-8778", "clockwork-spy-raven", "forge"),
+        ("book-swade_csv_livro_dos_mortais-8823", "clockwork-horse", "forge"),
+    )),
+    "context-variants": (3, (
+        ("book-swade_csv_livro_dos_mortais-8733", "clockwork-gorilla", "forge"),
+        ("book-swade_fantasia-17996", "stained-glass-golem", "citadel"),
+        ("book-swade_fantasia-17944", "straw-golem", "forest"),
+        ("book-swade_fantasia-17915", "four-armed-bone-golem", "crypt"),
+        ("book-swade_scifi-16744", "space-bounty-hunter", "cosmos"),
+        ("book-swade_scifi-16764", "elite-space-bounty-hunter", "cosmos"),
+        ("book-swade_scifi-15893", "space-law-officer", "cosmos"),
+        ("book-swade_scifi-20829", "armored-psionist", "cosmos"),
+        ("book-swade_scifi-20269", "extraterrestrial-oracle", "cosmos"),
+    )),
+    "context-gear": (2, (
+        ("book-swade_scifi-22650", "tazanian-lion-infantry", "cosmos"),
+        ("book-swade_scifi-21616", "starship-crew-technician", "cosmos"),
+        ("book-swade_scifi-18256", "skeletal-eliminator", "cosmos"),
+        ("book-swade_scifi-18302", "liquid-metal-eliminator", "cosmos"),
+    )),
+    "context-factions": (2, (
+        ("book-swade_scifi-22677", "tazanian-lion-officer", "cosmos"),
+        ("book-swade_csv_livro_do_criador-3013", "clockwork-greek-hoplite", "forge"),
+        ("book-swade_scifi-21958", "xok-xok-repair-technician", "cosmos"),
+        ("book-swade_csv_livro_dos_mortais-8713", "friendly-clockwork-lab-assistant", "forge"),
+    )),
+}
+# Some generated sheets have uneven row heights.
+CONTEXT_ROW_EDGES = {"context-variants": (0, .295, .594, 1), "context-scifi": (0, .311, .648, 1)}
+CONTEXT_SUBJECTS = {
+    monster_id: (subject, scene)
+    for _, entries in CONTEXT_SHEETS.values()
+    for monster_id, subject, scene in entries
+}
+
+
 def revised_subject(monster, family):
     if monster["id"] == "fol-br-5":
         return "curupira-revised"
@@ -379,6 +432,17 @@ def load_art(source):
     for subject in REVISED_PORTRAITS:
         with Image.open(source / f"{subject}.webp") as art:
             tiles[subject] = art.convert("RGB")
+    for sheet, (size, entries) in CONTEXT_SHEETS.items():
+        with Image.open(source / f"{sheet}.webp") as art:
+            art = art.convert("RGB")
+            w, h = art.size
+            rows = CONTEXT_ROW_EDGES.get(sheet, tuple(i / size for i in range(size + 1)))
+            for i, (_, subject, _) in enumerate(entries):
+                col, row = i % size, i // size
+                tiles[subject] = art.crop((
+                    round((col + .018) * w / size), round((rows[row] + .006) * h),
+                    round((col + .982) * w / size), round((rows[row + 1] - .006) * h),
+                ))
     return tiles
 
 
@@ -509,7 +573,12 @@ def make_portraits(monsters, tiles, output):
         ))
         seed = int.from_bytes(hashlib.sha256(seed_text.encode()).digest()[:8])
         subject = revised_subject(monster, family)
-        if subject:
+        context = CONTEXT_SUBJECTS.get(mid)
+        if context:
+            subject, scene = context
+            image = render_revised(tiles[subject], subject, seed)
+            basis = "compêndio"
+        elif subject:
             image = render_revised(tiles[subject], subject, seed)
             basis = "revisão artística"
         else:
