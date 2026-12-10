@@ -1,3 +1,4 @@
+import { PortraitGallery } from './PortraitGallery';
 import { ReferenceTerm } from './RulesReference';
 import { openRulesReference, splitReferenceTerms, powerReferenceTerm, powerReferenceKind } from '../services/rulesReference';
 import { groupByScenario, scenarioName, sourcebookLabel } from '../services/scenarioService';
@@ -30,6 +31,7 @@ const MonsterStatsModal = React.lazy(() => import('./MonsterStatsModal').then(mo
 import { LocalStorageManagerModal } from './LocalStorageManagerModal';
 import {
   BookOpen,
+  Images,
   Plus,
   Eye,
   EyeOff,
@@ -1270,6 +1272,7 @@ const Bestiary: React.FC<{
 
   // Monster Statistics & Distribution Modal (D3 Pie Chart)
   const [showStatsModal, setShowStatsModal] = useState(false);
+  const [showPortraitGallery, setShowPortraitGallery] = useState(false);
 
   // Dice Roller Modal state
   const [activeRoll, setActiveRoll] = useState<DiceRollResult | null>(null);
@@ -1764,7 +1767,7 @@ const Bestiary: React.FC<{
     <div className="space-y-6">
       
       {/* Navigation Sub-Bar (Grimório / Compêndio / Mesa do Mestre) */}
-      <div className="bg-stone-950/80 border border-stone-800/90 rounded-xl p-2 sm:p-3 flex flex-col lg:flex-row lg:justify-between lg:items-center gap-2.5 sm:gap-3 backdrop-blur-md max-w-full overflow-visible">
+      <div className="relative z-20 bg-stone-950/80 border border-stone-800/90 rounded-xl p-2 sm:p-3 flex flex-col lg:flex-row lg:justify-between lg:items-center gap-2.5 sm:gap-3 backdrop-blur-md max-w-full overflow-visible">
         
         {/* Tab Switcher */}
         <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2 w-full lg:w-auto">
@@ -1831,6 +1834,10 @@ const Bestiary: React.FC<{
               <button type="button" onClick={() => { setToolsExpanded(false); fileInputRef.current?.click(); }}><Upload className="w-4 h-4" />Importar backup JSON</button>
             </div>
           </details>
+          <button type="button" aria-haspopup="dialog" onClick={() => setShowPortraitGallery(true)}
+            className="min-h-11 rounded-lg border border-stone-700 px-2.5 text-sm flex items-center gap-1.5">
+            <Images className="size-4" />Galeria
+          </button>
         </div>
       </div>
 
@@ -2715,6 +2722,8 @@ const Bestiary: React.FC<{
         }}
         onAddEncounterToSession={handleAddEncounterToSession}
       />
+
+      {showPortraitGallery && <PortraitGallery monsters={allMonsters} onClose={() => setShowPortraitGallery(false)} />}
 
       {/* D3 Monster Distribution Stats Modal */}
       {showStatsModal && (

@@ -332,6 +332,35 @@ def infer(monster):
     return family, scene, motifs, basis
 
 
+REVISED_PORTRAITS = ("curupira-revised", "fofao-revised", "spider-friendly")
+
+
+def revised_subject(monster, family):
+    if monster["id"] == "fol-br-5":
+        return "curupira-revised"
+    if monster["id"] == "3":
+        return "fofao-revised"
+    name = fold(monster["name"])
+    if family == "spider" or re.search(r"\b(?:aranh|t[ae]rr?antul|aracn|arachn)\w*", name):
+        return "spider-friendly"
+    return None
+
+
+def render_revised(art, subject, seed):
+    image = ImageOps.contain(art, (640, 640), Image.Resampling.LANCZOS)
+    if subject != "spider-friendly":
+        return image
+
+    # Keep the mascot's anatomy unchanged across the different fichas.
+    rng = random.Random(seed)
+    if rng.choice((False, True)):
+        image = ImageOps.mirror(image)
+    hue, saturation, luminance = image.convert("HSV").split()
+    shift = rng.randint(-25, 23)
+    image = Image.merge("HSV", (hue.point([(i + shift) % 256 for i in range(256)]), saturation, luminance)).convert("RGB")
+    return ImageEnhance.Brightness(image).enhance(rng.uniform(.97, 1.04))
+
+
 def load_art(source):
     tiles = {}
     for sheet, families in LAYOUT.items():
@@ -347,6 +376,9 @@ def load_art(source):
                        round((col + .974) * w / 4), round((row + .974) * h / 4))
                 tile = art.crop(box)
                 tiles[family] = ImageOps.fit(tile, (SIZE, SIZE), Image.Resampling.LANCZOS)
+    for subject in REVISED_PORTRAITS:
+        with Image.open(source / f"{subject}.webp") as art:
+            tiles[subject] = art.convert("RGB")
     return tiles
 
 
@@ -476,7 +508,13 @@ def make_portraits(monsters, tiles, output):
             "id", "name", "sourcebook", "race", "archetype", "history", "abilities", "equipment", "weapons",
         ))
         seed = int.from_bytes(hashlib.sha256(seed_text.encode()).digest()[:8])
-        image = render(monster, tiles[family], tiles.get(secondary), scene, motifs, seed)
+        subject = revised_subject(monster, family)
+        if subject:
+            image = render_revised(tiles[subject], subject, seed)
+            basis = "revisão artística"
+        else:
+            secondary_art = tiles["spider-friendly"] if secondary == "spider" else tiles.get(secondary)
+            image = render(monster, tiles[family], secondary_art, scene, motifs, seed)
         encoded = io.BytesIO()
         image.save(encoded, format="WEBP", quality=80, method=5)
         data = encoded.getvalue()
@@ -485,7 +523,7 @@ def make_portraits(monsters, tiles, output):
         filename = f"{slug}-{checksum}.webp"
         (output / filename).write_bytes(data)
         index[mid] = filename
-        analysis.append({"id": mid, "nome": monster["name"], "grupo": family, "cenário": scene,
+        analysis.append({"id": mid, "nome": monster["name"], "grupo": subject or family, "cenário": scene,
                          "traços": motifs, "base": basis, "arquivo": filename})
     return index, analysis
 

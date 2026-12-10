@@ -1,6 +1,7 @@
 import { Monster } from '../types';
 import bookMonsters from '../data/bookMonsters.json';
 import portraitFiles from '../data/monsterPortraits.json';
+import retiredPortraits from '../data/retiredMonsterPortraits.json';
 
 const catalog: Monster[] = [
   // ==========================================
@@ -1160,6 +1161,7 @@ const catalog: Monster[] = [
 ];
 
 const portraits: Record<string, string> = portraitFiles;
+const previousPortraits: Record<string, string> = retiredPortraits;
 const stockPortraits = new Map(catalog.map(monster => [monster.id, monster.imageUrl]));
 
 export const monsters: Monster[] = catalog.map(monster => {
@@ -1170,6 +1172,10 @@ export const monsters: Monster[] = catalog.map(monster => {
 /** Upgrade an old catalog portrait while preserving an uploaded or chosen replacement. */
 export function withCurrentStockPortrait(monster: Monster): Monster {
   const portrait = portraits[monster.id];
-  if (!stockPortraits.has(monster.id) || !portrait || monster.imageUrl !== stockPortraits.get(monster.id)) return monster;
+  if (!stockPortraits.has(monster.id) || !portrait) return monster;
+  const previous = previousPortraits[monster.id];
+  const usesStock = monster.imageUrl === stockPortraits.get(monster.id)
+    || (previous && monster.imageUrl === `/portraits/${previous}`);
+  if (!usesStock) return monster;
   return { ...monster, imageUrl: `/portraits/${portrait}` };
 }

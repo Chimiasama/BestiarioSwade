@@ -21,3 +21,9 @@ python3 scripts/render-portraits.py /tmp/bestiario-catalogo.json scripts/portrai
 ```
 
 Para incluir uma criatura nova, revise a composição no inventário antes de distribuir os arquivos. O nome do arquivo inclui uma impressão digital da imagem para que atualizações usem a versão correta no cache.
+
+## Referências das ilustrações revisadas
+
+- O Curupira está em pé e de perfil, com os pés voltados para trás. A pesquisa consultou uma escultura no Jardim Botânico Plantarum e a representação ilustrada da lenda. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Jardim_Bot%C3%A2nico_Plantarum_11.jpg) · [Toda Matéria](https://www.todamateria.com.br/curupira/)
+- O Fofão usa o cabelo de lã, o rosto moldado e o macacão jeans do brinquedo da Mimo. A pesquisa comparou fotos do personagem de Orival Pessini com fotos do brinquedo. [Personagem](https://commons.wikimedia.org/wiki/File:Fofao_(cropped).JPG) · [Boneco dos anos 1980](https://televisao.uol.com.br/noticias/redacao/2015/09/11/no-video-show-fofao-esclarece-mito-do-boneco-com-punhal-dos-anos-80.htm) · [Foto de referência do boneco](https://segredosdomundo.r7.com/boneco-fofao/)
+- As fichas com ilustrações de aranha e as criaturas com nome de aranha usam uma mascote arredondada, sem pelos e com dois olhos.
