@@ -1,6 +1,6 @@
 import { sourcebookLabel } from './scenarioService';
 import type { Monster, MonsterTemplate, SavedEncounter } from '../types';
-import { monsters } from './monsterData';
+import { monsters, withCurrentStockPortrait } from './monsterData';
 import { parseBackup, savedEncounters } from './backupValidation';
 
 // Reuse the existing key so migration can replace a large v3 array atomically.
@@ -68,7 +68,10 @@ function readCatalog(): LocalCatalog {
   ];
   for (const monster of entries) {
     if (monster?.id) {
-      previous.set(monster.id, { ...monster, sourcebook: sourcebookLabel(typeof monster.sourcebook === 'string' ? monster.sourcebook : undefined) });
+      previous.set(monster.id, withCurrentStockPortrait({
+        ...monster,
+        sourcebook: sourcebookLabel(typeof monster.sourcebook === 'string' ? monster.sourcebook : undefined),
+      }));
     }
   }
   const migrated: LocalCatalog = {
@@ -92,7 +95,7 @@ function readCatalog(): LocalCatalog {
 function materialize(catalog: LocalCatalog): Monster[] {
   const entries = new Map(baseline);
   for (const id of catalog.removedMonsterIds) entries.delete(id);
-  for (const monster of catalog.changes) entries.set(monster.id, monster);
+  for (const monster of catalog.changes) entries.set(monster.id, withCurrentStockPortrait(monster));
   return [...entries.values()];
 }
 
@@ -179,7 +182,7 @@ export function importFullDatabaseFromJson(json: string) {
     const encounters = new Map(catalog.encounters.map(encounter => [encounter.id, encounter]));
     for (const id of backup.removedMonsterIds ?? []) monsters.delete(id);
     for (const monster of backup.monsters) {
-      monsters.set(monster.id, { ...monster, sourcebook: sourcebookLabel(monster.sourcebook) });
+      monsters.set(monster.id, withCurrentStockPortrait({ ...monster, sourcebook: sourcebookLabel(monster.sourcebook) }));
     }
     for (const encounter of backup.encounters ?? []) encounters.set(encounter.id, encounter);
 

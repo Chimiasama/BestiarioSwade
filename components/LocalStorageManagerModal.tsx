@@ -216,7 +216,7 @@ export const LocalStorageManagerModal: React.FC<LocalStorageManagerModalProps> =
                 </span>
                 <span className="text-xs text-stone-400 leading-tight block mt-0.5">
                   {offlineReady
-                    ? 'Catálogo e ferramentas disponíveis offline. Retratos externos dependem de conexão.'
+                    ? 'Catálogo e ferramentas disponíveis offline. No navegador, retratos do catálogo ficam disponíveis após o primeiro acesso.'
                     : 'Para reabrir o app offline, aguarde a preparação dos arquivos em uma conexão segura.'}
                 </span>
               </div>

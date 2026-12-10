@@ -627,11 +627,11 @@ const MonsterDetail: React.FC<{
           {/* Portrait Image */}
           {monster.imageUrl !== '/book-creature.svg' && <div className="monster-portrait md:col-span-4 relative group">
             <div className="relative rounded-xl overflow-hidden border-2 border-amber-900/60 shadow-xl bg-stone-900">
-              <img loading="lazy"
+              <img loading="lazy" decoding="async"
                 src={monster.imageUrl}
                 alt={monster.name}
                 referrerPolicy="no-referrer"
-                className="w-full h-64 sm:h-84 object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                className="w-full aspect-square max-h-84 object-contain object-center group-hover:scale-105 transition-transform duration-500"
                 onError={(e) => {
                   e.currentTarget.src = FALLBACK_MONSTER_IMAGE;
                 }}
