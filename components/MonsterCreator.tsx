@@ -5,7 +5,6 @@ import { useBackNavigation } from '../hooks/useBackNavigation';
 import { notify } from '../services/notifications';
 import React, { useState, useRef, ChangeEvent, useEffect } from 'react';
 import { MonsterTemplate, Monster, MonsterAbility } from '../types';
-import { generateMonsterStory, generateMonsterAbilities } from '../services/geminiService';
 import { addCustomMonster } from '../services/customMonsterService';
 import {
   Sparkles,
@@ -15,7 +14,6 @@ import {
   Skull,
   ArrowLeft,
   Save,
-  Wand2,
   Shield,
   Footprints,
   Dices,
@@ -71,12 +69,10 @@ const MonsterCreator: React.FC<{
   onSaveSuccess: () => void;
   onCancel?: () => void;
 }> = ({ monsterToEdit, onSaveSuccess, onCancel }) => {
-  const [monster, setMonster] = useState<MonsterTemplate>(initialMonster);
+  const [monster, setMonster] = useState<MonsterTemplate>(() => monsterToEdit ? monsterToTemplate(monsterToEdit) : initialMonster);
   const [imageFile, setImageFile] = useState<File | null>(null);
-  const [imagePreview, setImagePreview] = useState<string | null>(null);
-  const [imageUrlInput, setImageUrlInput] = useState<string>('');
-  const [isGeneratingStory, setIsGeneratingStory] = useState(false);
-  const [isGeneratingAbilities, setIsGeneratingAbilities] = useState(false);
+  const [imagePreview, setImagePreview] = useState<string | null>(monsterToEdit?.imageUrl || null);
+  const [imageUrlInput, setImageUrlInput] = useState(monsterToEdit?.imageUrl || '');
   const [newAbilityName, setNewAbilityName] = useState('');
   const [newAbilityDesc, setNewAbilityDesc] = useState('');
   const [isSaving, setIsSaving] = useState(false);
@@ -84,21 +80,6 @@ const MonsterCreator: React.FC<{
   const savePending = useRef(false);
   const [error, setError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    if (monsterToEdit) {
-      setMonster(monsterToTemplate(monsterToEdit));
-      setImagePreview(monsterToEdit.imageUrl);
-      setImageUrlInput(monsterToEdit.imageUrl || '');
-      setImageFile(null);
-    } else {
-      setMonster(initialMonster);
-      setImagePreview(null);
-      setImageUrlInput('');
-      setImageFile(null);
-    }
-    setError(null);
-  }, [monsterToEdit]);
 
   const [showTemplates, setShowTemplates] = useState(false);
   const [pendingTemplateId, setPendingTemplateId] = useState<string | null>(null);
@@ -125,9 +106,20 @@ const MonsterCreator: React.FC<{
     setMonster(prev => ({ ...prev, attributes: { ...prev.attributes, [name]: value } }));
   };
 
+  useEffect(() => {
+    if (imagePreview?.startsWith('blob:')) {
+      return () => URL.revokeObjectURL(imagePreview);
+    }
+  }, [imagePreview]);
+
   const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
+      if (file.size > 2 * 1024 * 1024 || !file.type.startsWith('image/')) {
+        setError('Escolha uma imagem de até 2 MB.');
+        return;
+      }
+      setError(null);
       setImageFile(file);
       setImagePreview(URL.createObjectURL(file));
       setImageUrlInput('');
@@ -162,56 +154,6 @@ const MonsterCreator: React.FC<{
       ...prev,
       abilities: prev.abilities.filter((_, idx) => idx !== index)
     }));
-  };
-
-  // Generate AI Story / Lore
-  const handleGenerateStory = async () => {
-    setError(null);
-    if (!monster.name.trim()) {
-      setError("Dê um nome ao seu monstro antes de gerar a história!");
-      return;
-    }
-    setIsGeneratingStory(true);
-    try {
-      const abilitiesText = monster.abilities.map(a => `${a.name}: ${a.description}`).join('; ');
-      const generatedHistory = await generateMonsterStory({
-        name: monster.name,
-        archetype: monster.archetype,
-        race: monster.race,
-        abilities: abilitiesText,
-        skills: monster.skills,
-        weapons: monster.weapons,
-        toughness: monster.toughness,
-        attributes: monster.attributes,
-      });
-      setMonster(prev => ({ ...prev, history: generatedHistory }));
-    } catch (err: any) {
-      setError(err.message || "Erro ao gerar lenda.");
-    } finally {
-      setIsGeneratingStory(false);
-    }
-  };
-
-  // Generate AI Abilities
-  const handleGenerateAbilities = async () => {
-    setIsGeneratingAbilities(true);
-    try {
-      const generated = await generateMonsterAbilities(
-        monster.name || 'Criatura Misteriosa',
-        monster.archetype,
-        monster.race
-      );
-      if (generated && generated.length > 0) {
-        setMonster(prev => ({
-          ...prev,
-          abilities: [...prev.abilities, ...generated]
-        }));
-      }
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setIsGeneratingAbilities(false);
-    }
   };
 
   const handleSave = async () => {
@@ -262,7 +204,7 @@ const MonsterCreator: React.FC<{
             {monsterToEdit ? 'Editar Monstro' : 'Forja de Lendas (Criador SWADE)'}
           </h2>
           <p className="text-xs text-stone-400 font-crimson italic">
-            Crie sua criatura no padrão Savage Worlds com cálculo de traços, perícias e suporte a IA.
+            Crie sua criatura no padrão Savage Worlds com atributos, perícias e habilidades.
           </p>
         </div>
 
@@ -567,16 +509,6 @@ const MonsterCreator: React.FC<{
               <Sparkles className="w-5 h-5 text-amber-500" />
               Habilidades Especiais
             </h3>
-
-            <button
-              type="button"
-              onClick={handleGenerateAbilities}
-              disabled={isGeneratingAbilities}
-              className="text-xs bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-700/60 px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors font-cinzel"
-            >
-              <Wand2 className="w-3.5 h-3.5" />
-              {isGeneratingAbilities ? 'Gerando...' : 'Sugerir habilidades'}
-            </button>
           </div>
 
           {/* Existing Abilities List */}
@@ -628,31 +560,17 @@ const MonsterCreator: React.FC<{
           </div>
         </div>
 
-        {/* Backstory & AI Generator */}
+        {/* Backstory */}
         <div className="space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <label className="font-cinzel text-sm font-bold text-amber-300">
-              História, Lenda & Origem
-            </label>
-            <div className="flex items-center gap-3">
-              {error && <span className="text-red-400 text-xs animate-pulse">{error}</span>}
-              <button
-                type="button"
-                onClick={handleGenerateStory}
-                disabled={isGeneratingStory}
-                className="flex items-center gap-1.5 text-xs bg-gradient-to-r from-amber-700 to-amber-600 hover:from-amber-600 hover:to-amber-500 text-stone-950 font-cinzel font-bold px-3 py-1.5 rounded-lg shadow-md transition-all disabled:opacity-50"
-              >
-                <Sparkles className="w-3.5 h-3.5" />
-                {isGeneratingStory ? 'Escrevendo lenda...' : 'Sugerir descrição'}
-              </button>
-            </div>
-          </div>
+          <label htmlFor="monster-history" className="font-cinzel text-sm font-bold text-amber-300">
+            História, Lenda & Origem
+          </label>
           <textarea
-            aria-label="História e descrição" name="history"
+            id="monster-history" aria-label="História e descrição" name="history"
             rows={5}
             value={monster.history}
             onChange={handleValueChange}
-            placeholder="Descreva a origem lendária da criatura ou clique no botão acima para a IA redigir..."
+            placeholder="Descreva a origem lendária da criatura."
             className="w-full bg-stone-900 border border-stone-700 rounded-lg p-3 text-sm text-stone-200 font-crimson text-base focus:ring-1 focus:ring-amber-500"
           />
         </div>
@@ -671,7 +589,7 @@ const MonsterCreator: React.FC<{
           )}
           <button
             type="submit"
-            disabled={!canSave || isGeneratingStory || isSaving}
+            disabled={!canSave || isSaving}
             className="w-full sm:w-auto min-h-[44px] bg-amber-600 hover:bg-amber-500 text-stone-950 font-cinzel font-bold text-sm py-2.5 px-8 rounded-lg shadow-xl shadow-red-950/50 transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
           >
             <Save className="w-4 h-4" />

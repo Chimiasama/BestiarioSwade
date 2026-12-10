@@ -12,21 +12,21 @@ import { useBackNavigation } from '../hooks/useBackNavigation';
 import React, { useState, useMemo, useEffect, useRef, useLayoutEffect } from 'react';
 import {
   getAllLocalMonsters,
-  saveOrUpdateMonster,
   deleteMonsterFromStorage,
   duplicateMonster,
   getFavoriteMonsterIds,
   toggleFavoriteMonster,
+  addFavoriteMonsters,
   exportFullDatabaseAsJson,
-  importFullDatabaseFromJson,
-  resetDatabaseToDefaults
+  importFullDatabaseFromJson
 } from '../services/customMonsterService';
 import { Monster, DiceRollResult, ParsedAttack } from '../types';
-import { generatePdf, PdfTemplate, PdfTheme } from '../services/pdfService';
+import type { PdfTemplate, PdfTheme } from '../services/pdfService';
+import { MAX_BACKUP_BYTES } from '../services/backupValidation';
 import { rollTrait } from '../services/diceService';
 import { DiceRollerModal } from './DiceRollerModal';
 import { EncounterBuilderModal } from './EncounterBuilderModal';
-import { MonsterStatsModal } from './MonsterStatsModal';
+const MonsterStatsModal = React.lazy(() => import('./MonsterStatsModal').then(module => ({ default: module.MonsterStatsModal })));
 import { LocalStorageManagerModal } from './LocalStorageManagerModal';
 import {
   BookOpen,
@@ -289,6 +289,7 @@ const SingleMonsterPdfModal: React.FC<{
     setIsExporting(true);
     setExportStatus(null);
     try {
+      const { generatePdf } = await import('../services/pdfService');
       const result = await generatePdf([monster], format, {
         theme: pdfTheme,
         hideSecrets,
@@ -441,7 +442,7 @@ const SingleMonsterPdfModal: React.FC<{
                 <Layers className="w-4 h-4 text-amber-400" />
               </div>
               <p className="text-[11px] text-stone-400 mt-1">
-                2 páginas (70×120mm frente e verso) para recortar ou escudo.
+                Frente e verso em 70×120 mm, com continuação para textos longos.
               </p>
             </button>
           </div>
@@ -1415,12 +1416,20 @@ const Bestiary: React.FC<{
   };
 
   const allMonsters = monstersList;
-  const roleIndex = useMemo(() => new Map(allMonsters.map(m => [m.id, classifyMonster(m)])), [allMonsters]);
-  const searchIndex = useMemo(() => new Map(allMonsters.map(m => [m.id, {
-    name: normalizeSearch(m.name),
-    details: normalizeSearch([m.name, m.race, m.archetype, ...(m.skills || []), ...(m.abilities || []).map(a => `${a.name} ${a.description}`), m.weapons, m.powers, m.history].filter(Boolean).join(' ')),
-  }])), [allMonsters]);
-
+  const hasRoleFilter = selectedRoleFilter !== 'all';
+  const roleIndex = useMemo(() => !hasRoleFilter
+    ? new Map()
+    : new Map(allMonsters.map(monster => [monster.id, classifyMonster(monster)])),
+      [allMonsters, hasRoleFilter]);
+  const hasSearch = Boolean(searchTerm.trim());
+  const searchIndex = useMemo(() => hasSearch ? new Map(allMonsters.map(monster => [
+    monster.id,
+    normalizeSearch(searchDeep ? [
+      monster.name, monster.race, monster.archetype, ...monster.skills,
+      ...monster.abilities.map(ability => `${ability.name} ${ability.description}`),
+      monster.weapons, monster.powers, monster.history,
+    ].filter(Boolean).join(' ') : monster.name),
+  ])) : new Map<string, string>(), [allMonsters, hasSearch, searchDeep]);
 
   const alphabetLetters = useMemo(() => {
     return 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split('');
@@ -1438,9 +1447,10 @@ const Bestiary: React.FC<{
   const books = useMemo(() => groupByScenario(allMonsters), [allMonsters]);
 
   const handleDelete = (id: string) => {
-    deleteMonsterFromStorage(id);
-    setMonstersList(getAllLocalMonsters());
-    setSelectedMonster(null);
+    try {
+      deleteMonsterFromStorage(id);
+      setSelectedMonster(null);
+    } catch { notify('Não foi possível excluir a ficha.'); }
   };
 
   const handleDuplicate = (monster: Monster) => {
@@ -1454,18 +1464,18 @@ const Bestiary: React.FC<{
   };
 
   const handleToggleFavorite = (id: string) => {
-    const updated = toggleFavoriteMonster(id);
-    setFavoriteIds(updated);
+    try { setFavoriteIds(toggleFavoriteMonster(id)); }
+    catch { notify('Não foi possível salvar os favoritos.'); }
   };
 
-  // Add encounter monsters directly to favorites
   const handleAddEncounterToSession = (monsterIds: string[]) => {
-    monsterIds.forEach(id => {
-      if (!favoriteIds.includes(id)) {
-        toggleFavoriteMonster(id);
-      }
-    });
-    setFavoriteIds(getFavoriteMonsterIds());
+    try {
+      setFavoriteIds(addFavoriteMonsters(monsterIds));
+      return true;
+    } catch {
+      notify('Não foi possível salvar os favoritos.');
+      return false;
+    }
   };
 
   // Quick Discord Copy
@@ -1530,23 +1540,20 @@ const Bestiary: React.FC<{
   };
 
   // Import JSON Backup into full local database
-  const handleImportBackup = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+  const handleImportBackup = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      const content = event.target?.result as string;
-      if (content) {
-        const res = importFullDatabaseFromJson(content, 'merge');
-        notify(res.message);
-        if (res.success) {
-          setMonstersList(getAllLocalMonsters());
-          setFavoriteIds(getFavoriteMonsterIds());
-        }
-      }
-    };
-    reader.readAsText(file);
-    e.target.value = '';
+    if (file.size > MAX_BACKUP_BYTES) {
+      notify('O arquivo de backup é grande demais.');
+      return;
+    }
+    try {
+      const result = importFullDatabaseFromJson(await file.text());
+      notify(result.message);
+    } catch {
+      notify('Falha ao ler o arquivo de backup.');
+    }
   };
 
   // 1. Base filtered monsters (respects search, sourcebook, race, toughness, size, wildCard)
@@ -1614,8 +1621,7 @@ const Bestiary: React.FC<{
     if (searchTerm.trim()) {
       const terms = normalizeSearch(searchTerm).split(/\s+/).filter(Boolean);
       list = list.filter(m => {
-        const entry = searchIndex.get(m.id);
-        const haystack = searchDeep ? entry?.details : entry?.name;
+        const haystack = searchIndex.get(m.id);
         return terms.every(term => haystack?.includes(term));
       });
     }
@@ -1685,13 +1691,14 @@ const Bestiary: React.FC<{
 
   // 5. Grouped by race for category accordion mode
   const monstersGroupedByRace = useMemo(() => {
-    const map: Record<string, Monster[]> = {};
-    pageMonsters.forEach(m => {
-      const race = m.race || 'Outros';
-      if (!map[race]) map[race] = [];
-      map[race].push(m);
-    });
-    return Object.entries(map)
+    const groups = new Map<string, Monster[]>();
+    for (const monster of pageMonsters) {
+      const race = monster.race || 'Outros';
+      const group = groups.get(race);
+      if (group) group.push(monster);
+      else groups.set(race, [monster]);
+    }
+    return [...groups]
       .sort(([a], [b]) => a.localeCompare(b))
       .map(([race, monsters]) => ({ race, monsters }));
   }, [pageMonsters]);
@@ -1712,13 +1719,17 @@ const Bestiary: React.FC<{
 
     setIsPrinting(true);
     try {
-      await generatePdf(targetMonsters, template, {
+      const { generatePdf } = await import('../services/pdfService');
+      const result = await generatePdf(targetMonsters, template, {
         theme: options.theme,
         hideSecrets: isPlayerView,
         fileName: options.onlyFavorites
           ? `bestiario-favoritos-${template}.pdf`
           : undefined,
       });
+      if (!result.success) notify(result.error || 'Não foi possível gerar o PDF.');
+    } catch {
+      notify('Não foi possível abrir o exportador de PDF.');
     } finally {
       setIsPrinting(false);
       setShowPrintModal(false);
@@ -2449,7 +2460,7 @@ const Bestiary: React.FC<{
               <h3 className="font-cinzel text-lg font-bold text-stone-300 group-hover:text-amber-300 mt-4">
                 Criar Nova Lenda
               </h3>
-              <p className="text-xs text-stone-500 mt-1">Forje seu monstro personalizado com suporte a IA</p>
+              <p className="text-xs text-stone-500 mt-1">Crie uma ficha personalizada</p>
             </button>
           </div>
         </div>
@@ -2702,23 +2713,24 @@ const Bestiary: React.FC<{
           openMonster(monster);
           setShowEncounterModal(false);
         }}
-        onAddToFavorites={(ids) => {
-          handleAddEncounterToSession(ids);
-          notify(`${ids.length} criaturas adicionadas aos seus Favoritos!`);
-        }}
+        onAddEncounterToSession={handleAddEncounterToSession}
       />
 
       {/* D3 Monster Distribution Stats Modal */}
-      <MonsterStatsModal
-        isOpen={showStatsModal}
-        onClose={() => setShowStatsModal(false)}
-        monsters={allMonsters}
-        onApplyRaceFilter={(race) => {
-          setActiveTab('all');
-          setSelectedBook(null);
-          setSelectedRaceFilter(race);
-        }}
-      />
+      {showStatsModal && (
+        <React.Suspense fallback={null}>
+          <MonsterStatsModal
+            isOpen
+            onClose={() => setShowStatsModal(false)}
+            monsters={allMonsters}
+            onApplyRaceFilter={(race) => {
+              setActiveTab('all');
+              setSelectedBook(null);
+              setSelectedRaceFilter(race);
+            }}
+          />
+        </React.Suspense>
+      )}
 
       {/* Local Storage & Offline Database Manager Modal */}
       <LocalStorageManagerModal

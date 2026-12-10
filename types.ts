@@ -45,6 +45,14 @@ export interface Monster {
 
 export type MonsterArchetype = 'Soldier' | 'Brute' | 'Sharpshooter' | 'Shadow Mage' | 'Beast' | 'Elemental' | 'Undead';
 
+export interface SavedEncounter {
+  id: string;
+  name: string;
+  date: string;
+  monsters: { monsterId: string; count: number; role: string }[];
+  notes?: string;
+}
+
 export interface MonsterTemplate {
   templateId?: string;
   powers?: string;

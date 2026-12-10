@@ -1,3 +1,5 @@
+import { MAX_BACKUP_BYTES } from '../services/backupValidation';
+import { Capacitor } from '@capacitor/core';
 import { ConfirmDialog } from './ConfirmDialog';
 import { useDialogAccessibility } from '../hooks/useDialogAccessibility';
 import { useBackNavigation } from '../hooks/useBackNavigation';
@@ -23,8 +25,7 @@ import {
   getStorageMetrics, 
   exportFullDatabaseAsJson, 
   importFullDatabaseFromJson, 
-  resetDatabaseToDefaults,
-  StorageMetrics 
+  resetDatabaseToDefaults
 } from '../services/customMonsterService';
 import { Monster } from '../types';
 
@@ -40,11 +41,21 @@ export const LocalStorageManagerModal: React.FC<LocalStorageManagerModalProps> =
   onDatabaseChanged,
 }) => {
   const [resetConfirmation, setResetConfirmation] = useState(false);
-  const [metrics, setMetrics] = useState<StorageMetrics | null>(null);
+  const [metrics, setMetrics] = useState<ReturnType<typeof getStorageMetrics> | null>(null);
   const [isOnline, setIsOnline] = useState<boolean>(
     typeof navigator !== 'undefined' ? navigator.onLine : true
   );
   const [importNotice, setImportNotice] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  const [offlineReady, setOfflineReady] = useState(
+    () => Capacitor.isNativePlatform() || Boolean(navigator.serviceWorker?.controller),
+  );
+  useEffect(() => {
+    const worker = navigator.serviceWorker;
+    const update = () => setOfflineReady(Capacitor.isNativePlatform() || Boolean(worker?.controller));
+    worker?.addEventListener('controllerchange', update);
+    return () => worker?.removeEventListener('controllerchange', update);
+  }, []);
+
   const [isResetting, setIsResetting] = useState(false);
   const [keepCustomOnReset, setKeepCustomOnReset] = useState(true);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -95,43 +106,38 @@ export const LocalStorageManagerModal: React.FC<LocalStorageManagerModalProps> =
     });
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+  const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
     if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = (evt) => {
-      const content = evt.target?.result as string;
-      const res = importFullDatabaseFromJson(content, 'merge');
-      if (res.success) {
-        setImportNotice({ type: 'success', text: res.message });
+    if (file.size > MAX_BACKUP_BYTES) {
+      setImportNotice({ type: 'error', text: 'O arquivo de backup é grande demais.' });
+      return;
+    }
+    try {
+      const result = importFullDatabaseFromJson(await file.text());
+      setImportNotice({ type: result.success ? 'success' : 'error', text: result.message });
+      if (result.success) {
         refreshMetrics();
-        // Notify parent of updated database
-        const updated = resetDatabaseToDefaults(true);
-        onDatabaseChanged(updated);
-      } else {
-        setImportNotice({ type: 'error', text: res.message });
+        onDatabaseChanged(result.monsters);
       }
-    };
-    reader.onerror = () => {
-      setImportNotice({ type: 'error', text: 'Falha ao ler o arquivo JSON selecionado.' });
-    };
-    reader.readAsText(file);
-    if (e.target) e.target.value = '';
+    } catch {
+      setImportNotice({ type: 'error', text: 'Falha ao ler o arquivo de backup.' });
+    }
   };
 
   const handleReset = () => setResetConfirmation(true);
   const performReset = () => {
-      const freshList = resetDatabaseToDefaults(keepCustomOnReset);
-      onDatabaseChanged(freshList);
+    setResetConfirmation(false);
+    try {
+      onDatabaseChanged(resetDatabaseToDefaults(keepCustomOnReset));
       refreshMetrics();
+      setImportNotice({ type: 'success', text: 'Catálogo restaurado aos padrões originais.' });
+    } catch {
+      setImportNotice({ type: 'error', text: 'Não foi possível restaurar o catálogo.' });
+    } finally {
       setIsResetting(false);
-      setImportNotice({
-        type: 'success',
-        text: keepCustomOnReset
-          ? 'Banco de dados restaurado com sucesso (suas criações foram preservadas)!'
-          : 'Banco de dados restaurado aos padrões originais de fábrica!'
-      });
+    }
   };
 
   return (
@@ -209,9 +215,9 @@ export const LocalStorageManagerModal: React.FC<LocalStorageManagerModalProps> =
                   {isOnline ? 'Online (Conectado)' : 'Modo Offline (Sem Internet)'}
                 </span>
                 <span className="text-xs text-stone-400 leading-tight block mt-0.5">
-                  {isOnline 
-                    ? 'O app funciona sem conexão e continuará disponível se a rede cair.'
-                    : 'Você pode consultar, criar e gerenciar criaturas normalmente!'}
+                  {offlineReady
+                    ? 'Catálogo e ferramentas disponíveis offline. Retratos externos dependem de conexão.'
+                    : 'Para reabrir o app offline, aguarde a preparação dos arquivos em uma conexão segura.'}
                 </span>
               </div>
             </div>
@@ -290,7 +296,7 @@ export const LocalStorageManagerModal: React.FC<LocalStorageManagerModalProps> =
                     Exportar Backup Completo
                   </span>
                   <span className="text-[11px] text-stone-400 leading-tight block mt-0.5">
-                    Gera um arquivo <code>.json</code> com todas as fichas e favoritos para salvar ou levar a outro aparelho.
+                    Gera um arquivo <code>.json</code> com fichas, favoritos e encontros salvos para salvar ou levar a outro aparelho.
                   </span>
                 </div>
               </button>
@@ -308,7 +314,7 @@ export const LocalStorageManagerModal: React.FC<LocalStorageManagerModalProps> =
                     Importar / Mesclar Backup
                   </span>
                   <span className="text-[11px] text-stone-400 leading-tight block mt-0.5">
-                    Importa fichas de arquivo JSON adicionando ou atualizando no banco local sem perder dados.
+                    Mescla fichas, favoritos e encontros. Fichas e encontros com o mesmo ID recebem a versão do backup.
                   </span>
                 </div>
               </button>
@@ -378,7 +384,7 @@ export const LocalStorageManagerModal: React.FC<LocalStorageManagerModalProps> =
         {/* Modal Footer */}
         <div className="pt-3 border-t border-stone-800 flex items-center justify-between shrink-0">
           <span className="text-[11px] text-stone-500 font-crimson hidden sm:inline">
-            Pronto para uso offline em qualquer sessão de jogo
+            {offlineReady ? 'Pronto para reabrir offline' : 'Use uma conexão segura para preparar o modo offline'}
           </span>
           <button
             onClick={onClose}

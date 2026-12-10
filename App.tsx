@@ -382,6 +382,7 @@ const App: React.FC = () => {
         </div>
         {view === 'creator' && (
           <MonsterCreator
+            key={monsterToEdit?.id ?? 'new'}
             monsterToEdit={monsterToEdit}
             onSaveSuccess={handleCreatorClose}
             onCancel={handleCreatorClose}

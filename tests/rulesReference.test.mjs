@@ -14,10 +14,24 @@ test('one tile per scenario preserves every creature and its specific source',()
  assert.equal(sourcebookLabel('Core Rules'),'Livro Básico');assert.equal(scenarioName('Core Rules'),'Livro Básico');
  assert.equal(scenarioName('Meu cenário personalizado'),'Meu cenário personalizado');
 });
-test('old local databases display Livro Básico without overwriting stored work',()=>{
- const old=globalThis.localStorage;const stored=JSON.stringify([{...monsters[0],id:'custom-local',name:'Meu trabalho',sourcebook:'Core Rules',history:'Preservar'}]);
- globalThis.localStorage={getItem:()=>stored,setItem:()=>assert.fail('reading must not rewrite local work')};
- try{const result=getAllLocalMonsters();assert.equal(result[0].name,'Meu trabalho');assert.equal(result[0].history,'Preservar');assert.equal(result[0].sourcebook,'Livro Básico');assert.match(stored,/Core Rules/);}finally{globalThis.localStorage=old;}
+test('legacy catalog migration normalizes source labels and preserves edited records', () => {
+  const old = globalThis.localStorage;
+  const key = 'swade_monsters_database_v3';
+  const localMonster = { ...monsters[0], id: 'custom-local', name: 'Meu trabalho', sourcebook: 'Core Rules', history: 'Preservar' };
+  const storage = new Map([[key, JSON.stringify([localMonster])]]);
+  globalThis.localStorage = {
+    getItem: name => storage.get(name) ?? null,
+    setItem: (name, value) => storage.set(name, value),
+    removeItem: name => storage.delete(name),
+  };
+  try {
+    const result = getAllLocalMonsters().find(monster => monster.id === localMonster.id);
+    assert.deepEqual(result, { ...localMonster, sourcebook: 'Livro Básico' });
+    assert.deepEqual(JSON.parse(storage.get(key)).changes, [result]);
+    assert.deepEqual(getAllLocalMonsters().find(monster => monster.id === localMonster.id), result);
+  } finally {
+    globalThis.localStorage = old;
+  }
 });
 test('every source record has a complete local definition and a traceable origin',async()=>{
  const audit=JSON.parse(await readFile('data/rulesImportAudit.json','utf8'));

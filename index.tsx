@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import '@fontsource/inter/400.css';
@@ -31,3 +32,11 @@ root.render(
     <App />
   </React.StrictMode>
 );
+
+if (import.meta.env.PROD && !Capacitor.isNativePlatform() && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}offline.js`).catch(error => {
+      console.warn('Não foi possível preparar o modo offline.', error);
+    });
+  }, { once: true });
+}

@@ -1,3 +1,5 @@
+import { getSavedEncounters, saveEncounterChanges } from '../services/customMonsterService';
+import type { SavedEncounter } from '../types';
 import { notify } from '../services/notifications';
 import { useDialogAccessibility } from '../hooks/useDialogAccessibility';
 import { useBackNavigation } from '../hooks/useBackNavigation';
@@ -26,21 +28,13 @@ interface EncounterBuilderModalProps {
   isOpen: boolean;
   onClose: () => void;
   allMonsters: Monster[];
-  onAddEncounterToSession: (monsterIds: string[]) => void;
+  onAddEncounterToSession: (monsterIds: string[]) => boolean;
   onSelectMonster: (monster: Monster) => void;
 }
 
 type EncounterDifficulty = 'escaramuca' | 'padrao' | 'desafiador' | 'chefe' | 'horda';
 
-export interface SavedEncounter {
-  id: string;
-  name: string;
-  date: string;
-  monsters: { monsterId: string; count: number; role: string }[];
-  notes?: string;
-}
-
-const SAVED_ENCOUNTERS_KEY = 'swade_saved_campaign_encounters';
+const RANKS: MonsterRank[] = ['Novato', 'Experiente', 'Veterano', 'Heroico', 'Lendário'];
 
 export const EncounterBuilderModal: React.FC<EncounterBuilderModalProps> = ({
   isOpen,
@@ -63,19 +57,17 @@ export const EncounterBuilderModal: React.FC<EncounterBuilderModalProps> = ({
   const [saveSuccessMsg, setSaveSuccessMsg] = useState<string | null>(null);
 
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem(SAVED_ENCOUNTERS_KEY);
-      if (stored) {
-        setSavedEncounters(JSON.parse(stored));
-      }
-    } catch {}
-  }, []);
+    if (isOpen) setSavedEncounters(getSavedEncounters());
+  }, [isOpen]);
 
-  const saveEncountersToStorage = (updated: SavedEncounter[]) => {
-    setSavedEncounters(updated);
+  const saveEncounters = (update: (entries: SavedEncounter[]) => SavedEncounter[]) => {
     try {
-      localStorage.setItem(SAVED_ENCOUNTERS_KEY, JSON.stringify(updated));
-    } catch {}
+      setSavedEncounters(saveEncounterChanges(update));
+      return true;
+    } catch {
+      notify('Não foi possível salvar a alteração no armazenamento local.');
+      return false;
+    }
   };
 
   // Filter pool by environment theme if specified
@@ -102,8 +94,23 @@ export const EncounterBuilderModal: React.FC<EncounterBuilderModalProps> = ({
       return x - Math.floor(x);
     };
 
-    const extrasPool = eligibleMonsters.filter(m => !m.isWildCard);
-    const wildCardPool = eligibleMonsters.filter(m => m.isWildCard);
+    if (!eligibleMonsters.length) return [];
+    const partyLevel = RANKS.indexOf(partyRank);
+    const preferredLevel = difficulty === 'chefe' ? Math.min(partyLevel + 1, RANKS.length - 1) : partyLevel;
+    const rankDistance = (monster: Monster, target: number) => {
+      const rank = RANKS.indexOf(monster.rank);
+      if (rank >= 0) return Math.abs(rank - target);
+      // Catalog entries without a stated rank use toughness as a difficulty estimate.
+      const toughness = Number.parseInt(monster.toughness, 10);
+      const estimatedRank = [5, 7, 9, 11].filter(threshold => toughness > threshold).length;
+      return Math.abs(estimatedRank - target);
+    };
+    const closestRank = (pool: Monster[], target: number) => {
+      const distance = pool.reduce((best, monster) => Math.min(best, rankDistance(monster, target)), Infinity);
+      return pool.filter(monster => rankDistance(monster, target) === distance);
+    };
+    const extrasPool = closestRank(eligibleMonsters.filter(m => !m.isWildCard), partyLevel);
+    const wildCardPool = closestRank(eligibleMonsters.filter(m => m.isWildCard), preferredLevel);
 
     // Fallback if pools are somehow empty
     const safeExtras = extrasPool.length > 0 ? extrasPool : eligibleMonsters;
@@ -158,11 +165,8 @@ export const EncounterBuilderModal: React.FC<EncounterBuilderModalProps> = ({
   if (!isOpen) return null;
 
   const handleAddToSession = () => {
-    const idsToAdd: string[] = [];
-    generatedEncounter.forEach(entry => {
-      idsToAdd.push(entry.monster.id);
-    });
-    onAddEncounterToSession(idsToAdd);
+    const ids = generatedEncounter.map(entry => entry.monster.id);
+    if (!onAddEncounterToSession(ids)) return;
     setAddedNotice(true);
     setTimeout(() => setAddedNotice(false), 3000);
   };
@@ -325,6 +329,7 @@ export const EncounterBuilderModal: React.FC<EncounterBuilderModalProps> = ({
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {!generatedEncounter.length && <p>Nenhuma ficha de combate disponível.</p>}
               {generatedEncounter.map((entry, idx) => {
                 const { monster, count, role } = entry;
                 return (
@@ -399,17 +404,17 @@ export const EncounterBuilderModal: React.FC<EncounterBuilderModalProps> = ({
         {activeTab === 'generator' ? (
           <>
             {/* Save Custom Encounter Form Bar */}
-            <div className="px-4 sm:px-6 pt-3 flex items-center gap-2 border-t border-stone-800 bg-stone-950">
+            <div className="px-4 sm:px-6 pt-3 flex flex-wrap items-center gap-2 border-t border-stone-800 bg-stone-950">
               <input
                 type="text"
                 placeholder="Nome do Encontro da Campanha (ex: Emboscada na Caatinga - Sessão 3)..."
-                aria-label="Nome do encontro" value={newEncounterName}
+                aria-label="Nome do encontro" maxLength={150} value={newEncounterName}
                 onChange={(e) => setNewEncounterName(e.target.value)}
-                className="flex-1 bg-stone-900 border border-stone-700 rounded-lg py-1.5 px-3 text-xs text-stone-200 focus:ring-1 focus:ring-amber-500"
+                className="min-w-0 flex-1 bg-stone-900 border border-stone-700 rounded-lg py-1.5 px-3 text-xs text-stone-200 focus:ring-1 focus:ring-amber-500"
               />
               <button
                 onClick={() => {
-                  if (!newEncounterName.trim()) return;
+                  if (!newEncounterName.trim() || !generatedEncounter.length) return;
                   const newEntry: SavedEncounter = {
                     id: `enc-${Date.now()}`,
                     name: newEncounterName.trim(),
@@ -420,12 +425,12 @@ export const EncounterBuilderModal: React.FC<EncounterBuilderModalProps> = ({
                       role: e.role,
                     }))
                   };
-                  saveEncountersToStorage([newEntry, ...savedEncounters]);
+                  if (!saveEncounters(entries => [newEntry, ...entries])) return;
                   setNewEncounterName('');
                   setSaveSuccessMsg(`Encontro "${newEntry.name}" salvo na campanha!`);
                   setTimeout(() => setSaveSuccessMsg(null), 3500);
                 }}
-                disabled={!newEncounterName.trim()}
+                disabled={!newEncounterName.trim() || !generatedEncounter.length}
                 className="px-3 py-1.5 bg-amber-950 hover:bg-amber-900 text-amber-300 border border-amber-700/60 font-cinzel font-bold text-xs rounded-lg flex items-center gap-1 transition-all disabled:opacity-40"
               >
                 <Save className="w-3.5 h-3.5 text-amber-400" />
@@ -460,6 +465,7 @@ export const EncounterBuilderModal: React.FC<EncounterBuilderModalProps> = ({
                 </button>
                 <button
                   onClick={handleAddToSession}
+                  disabled={!generatedEncounter.length}
                   className="px-4 py-2 bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-stone-950 font-cinzel font-bold text-xs rounded-lg shadow-lg flex items-center gap-1.5 transition-all"
                 >
                   <Star className="w-4 h-4 fill-stone-950 text-stone-950" />
@@ -513,8 +519,7 @@ export const EncounterBuilderModal: React.FC<EncounterBuilderModalProps> = ({
                       <button
                         onClick={() => {
                           const ids = enc.monsters.map(m => m.monsterId);
-                          onAddEncounterToSession(ids);
-                          notify(`Encontro "${enc.name}" ativado na sua lista de Favoritos!`);
+                          if (onAddEncounterToSession(ids)) notify(`Encontro "${enc.name}" ativado na sua lista de Favoritos!`);
                         }}
                         className="px-3 py-1.5 bg-amber-600 hover:bg-amber-500 text-stone-950 font-cinzel font-bold text-xs rounded-lg shadow transition-all"
                       >
@@ -522,8 +527,7 @@ export const EncounterBuilderModal: React.FC<EncounterBuilderModalProps> = ({
                       </button>
                       <button
                         onClick={() => {
-                          const updated = savedEncounters.filter(x => x.id !== enc.id);
-                          saveEncountersToStorage(updated);
+                          saveEncounters(entries => entries.filter(entry => entry.id !== enc.id));
                         }}
                         className="p-1.5 text-stone-500 hover:text-red-400 hover:bg-stone-800 rounded transition-colors"
                         title="Excluir encontro salvo"

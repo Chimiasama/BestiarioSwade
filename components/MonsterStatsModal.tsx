@@ -75,7 +75,7 @@ export const MonsterStatsModal: React.FC<MonsterStatsModalProps> = ({
     if (!monsters || monsters.length === 0) return [];
 
     const total = monsters.length;
-    const groups: Record<string, Monster[]> = {};
+    const groups = new Map<string, Monster[]>();
 
     monsters.forEach((m) => {
       let key = 'Indefinido';
@@ -88,11 +88,12 @@ export const MonsterStatsModal: React.FC<MonsterStatsModalProps> = ({
       } else if (groupingMode === 'rank') {
         key = m.rank || 'Não informado';
       }
-      if (!groups[key]) groups[key] = [];
-      groups[key].push(m);
+      const group = groups.get(key);
+      if (group) group.push(m);
+      else groups.set(key, [m]);
     });
 
-    const entries = Object.entries(groups).map(([label, list], index) => {
+    const entries = Array.from(groups).map(([label, list], index) => {
       const count = list.length;
       const percentage = (count / total) * 100;
       const wildCardCount = list.filter((m) => m.isWildCard).length;
@@ -235,12 +236,13 @@ export const MonsterStatsModal: React.FC<MonsterStatsModalProps> = ({
 
         if (tooltipRef.current) {
           tooltipRef.current.style.opacity = '1';
-          tooltipRef.current.innerHTML = `
-            <div class="font-cinzel font-bold text-amber-200 text-xs">${d.data.label}</div>
-            <div class="text-[11px] text-stone-300 font-sans mt-0.5">
-              <span class="font-bold text-white">${d.data.count}</span> monstros (${d.data.percentage.toFixed(1)}%)
-            </div>
-          `;
+          const label = document.createElement('div');
+          label.className = 'font-cinzel font-bold text-amber-200 text-xs';
+          label.textContent = d.data.label;
+          const details = document.createElement('div');
+          details.className = 'text-[11px] text-stone-300 font-sans mt-0.5';
+          details.textContent = `${d.data.count} monstros (${d.data.percentage.toFixed(1)}%)`;
+          tooltipRef.current.replaceChildren(label, details);
         }
       })
       .on('mousemove', function (event) {
