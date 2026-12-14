@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" role="img">
+  <title>Bestiário de Lendas</title>
+  <path fill="#102820" d="M24 0H84Q108 0 108 24V84Q108 108 84 108H24Q0 108 0 84V24Q0 0 24 0Z"/>
+  <path fill="#173A2D" d="M15 54Q15 15 54 15Q84 15 93 43Q75 27 54 27Q30 27 15 54Z"/>
+  <g transform="translate(54 54) scale(1.23) translate(-54 -54)">
+    <path fill="#11231B" d="M27 46Q42 41 54 52Q66 41 81 46L81 70Q65 66 54 77Q43 66 27 70Z"/>
+    <path fill="#C5A968" d="M27 44Q41 40 54 50Q67 40 81 44L81 67Q66 63 54 73Q42 63 27 67Z"/>
+    <path fill="#EBDDAD" d="M29 42Q42 37 54 49L54 69Q41 61 29 65Z"/>
+    <path fill="#B6C594" d="M79 42Q66 37 54 49L54 69Q67 61 79 65Z"/>
+    <path fill="#8E9E75" d="M34 55Q44 55 50 60L50 62Q43 58 34 58ZM74 55Q64 55 58 60L58 62Q65 58 74 58Z"/>
+    <path fill="#102820" d="M32 45Q43 31 54 31Q65 31 76 45Q65 58 54 58Q43 58 32 45Z"/>
+    <path fill="#F1B951" d="M37 45Q47 35 54 35Q61 35 71 45Q61 54 54 54Q47 54 37 45Z"/>
+    <path fill="#FFDC7B" d="M37 45Q47 35 54 35Q61 35 71 45Q61 40 54 40Q47 40 37 45Z"/>
+    <path fill="#203323" d="M54 35Q63 45 54 54Q45 45 54 35Z"/>
+    <path fill="#FFF3CC" d="M49 40Q51 38 53 40Q51 43 49 40Z"/>
+    <path fill="#A6BC86" d="M54 24L57 27L54 30L51 27Z"/>
+  </g>
+</svg>

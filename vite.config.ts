@@ -11,7 +11,7 @@ function offlineAssets(): Plugin {
     apply: 'build',
     generateBundle(_options, bundle) {
       const worker = readFileSync(new URL('./services/offlineWorker.js', import.meta.url), 'utf8');
-      const urls = ['index.html', 'book-creature.svg', ...Object.keys(bundle).filter(name =>
+      const urls = ['index.html', 'book-creature.svg', 'bestiary-icon.svg', ...Object.keys(bundle).filter(name =>
         /\.(?:js|css|woff2?)$/.test(name),
       )];
       const hash = createHash('sha256')
@@ -19,6 +19,7 @@ function offlineAssets(): Plugin {
         .update(worker)
         .update(readFileSync(new URL('./index.html', import.meta.url)))
         .update(readFileSync(new URL('./public/book-creature.svg', import.meta.url)))
+        .update(readFileSync(new URL('./public/bestiary-icon.svg', import.meta.url)))
         .digest('hex').slice(0, 16);
       this.emitFile({
         type: 'asset',
