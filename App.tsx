@@ -12,6 +12,8 @@ import { Monster, DiceRollResult } from './types';
 import { SwadeRulesModal } from './components/SwadeRulesModal';
 import { DiceRollerModal } from './components/DiceRollerModal';
 import { ThemeModal } from './components/ThemeModal';
+import { ThemeBackdrop } from './components/ThemeBackdrop';
+import { ThemePaletteContext } from './services/themeSkins';
 import { rollTrait } from './services/diceService';
 import { 
   getThemeSettings, 
@@ -173,14 +175,11 @@ const App: React.FC = () => {
     const unsubscribeTheme = subscribeToSystemTheme((systemMode) => {
       setThemeSettings((prev) => {
         if (prev.followSystem === false) return prev;
-        const activeTheme = systemMode === 'diurno' ? prev.dayTheme : prev.nightTheme;
         const updated: ThemeSettings = {
           ...prev,
           mode: systemMode,
-          theme: activeTheme,
         };
         saveThemeSettings(updated);
-        applyThemeToDOM(updated);
         return updated;
       });
     });
@@ -225,7 +224,9 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="app-shell min-h-[100dvh] bg-stone-950 text-stone-200 flex flex-col selection:bg-amber-800 selection:text-white w-full max-w-full overflow-x-hidden overflow-y-auto">
+    <ThemePaletteContext.Provider value={themeSettings.palette}>
+    <div className="app-shell relative min-h-[100dvh] bg-stone-950 text-stone-200 flex flex-col selection:bg-amber-800 selection:text-white w-full max-w-full overflow-x-hidden overflow-y-auto">
+      <ThemeBackdrop palette={themeSettings.palette} showCorners={view !== 'creator'} />
       
       {/* Ornate Top Header */}
       <header className="app-header bg-stone-950/95 border-b border-amber-900/40 backdrop-blur-md sticky top-0 z-40 no-print shadow-xl shadow-black/40 w-full max-w-full overflow-x-hidden pt-safe">
@@ -442,6 +443,7 @@ const App: React.FC = () => {
       />
 
     </div>
+    </ThemePaletteContext.Provider>
   );
 };
 

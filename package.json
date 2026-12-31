@@ -12,6 +12,7 @@
     "analyze:templates": "node scripts/analyze_monster_templates.mjs",
     "test:combat": "node --test tests/combat.test.mjs",
     "test:references": "node --test tests/rulesReference.test.mjs",
+    "test:themes": "node --test tests/themes.test.mjs",
     "import:references": "python3 scripts/import_rules_reference.py"
   },
   "dependencies": {

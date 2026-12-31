@@ -1,19 +1,118 @@
 import { jsPDF } from 'jspdf';
 import type { Monster } from '../types';
+import {
+  THEME_PALETTE_MAP,
+  type ThemePalette,
+  isValidThemePalette,
+} from './themeService';
 
 export type PdfTemplate = 'simple' | 'complete' | 'card';
-export type PdfTheme = 'parchment' | 'grimorio';
+export type PdfTheme = 'parchment' | 'grimorio' | ThemePalette;
 
 interface GeneratePdfOptions {
   theme?: PdfTheme;
   fileName?: string;
   hideSecrets?: boolean;
+  /** Quando true e um tema de paleta é selecionado, usa papel claro para economia de tinta. */
+  lightPaper?: boolean;
 }
 
-const themes = {
-  parchment: { background: '#f8ecd4', text: '#231811', accent: '#743d21' },
-  grimorio: { background: '#1c1613', text: '#f8eddb', accent: '#f5be65' },
-};
+interface PdfColors {
+  background: [number, number, number];
+  cardBg: [number, number, number];
+  text: [number, number, number];
+  muted: [number, number, number];
+  accent: [number, number, number];
+  accentSoft: [number, number, number];
+  border: [number, number, number];
+}
+
+function hexToRgb(hex: string): [number, number, number] {
+  const clean = hex.replace('#', '');
+  const num = Number.parseInt(clean, 16);
+  return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+}
+
+/**
+ * Sanitiza símbolos Unicode não suportados pelo WinAnsi (helvetica/times no jsPDF)
+ * mantendo toda a acentuação PT-BR intacta.
+ */
+export function pdfSafe(input: string | number | undefined | null): string {
+  if (input === undefined || input === null) return '';
+  return String(input)
+    .replace(/[\u00a0\u202f]/g, ' ')
+    .replace(/[\u200b-\u200f\u2028\u2029\ufeff]/g, '')
+    .replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, '')
+    .replace(/→|➔|➜/g, '->')
+    .replace(/←/g, '<-')
+    .replace(/−|–|‒/g, '-')
+    .replace(/—/g, ' - ')
+    .replace(/×/g, 'x')
+    .replace(/≥/g, '>=')
+    .replace(/≤/g, '<=')
+    .replace(/≠/g, '!=')
+    .replace(/◆|◇|▸|▪|■|□/g, '*')
+    .replace(/●/g, '•')
+    .replace(/○/g, 'o')
+    .replace(/✓|✔/g, 'x')
+    .replace(/✗|✘/g, 'X')
+    .replace(/[“”„]/g, '"')
+    .replace(/[‘’‚]/g, "'")
+    .replace(/…/g, '...')
+    .replace(/½/g, '1/2')
+    .replace(/¼/g, '1/4')
+    .replace(/¾/g, '3/4')
+    .replace(/[^\x09\x0a\x0d\x20-\x7e\u00a0-\u00ff\u2022]/g, '');
+}
+
+export function resolvePdfColors(theme: PdfTheme = 'parchment', lightPaper = true): PdfColors {
+  if (theme === 'parchment') {
+    return {
+      background: [248, 236, 212],
+      cardBg: [253, 247, 235],
+      text: [35, 24, 17],
+      muted: [104, 78, 56],
+      accent: [116, 61, 33],
+      accentSoft: [238, 220, 192],
+      border: [188, 158, 120],
+    };
+  }
+  if (theme === 'grimorio') {
+    return {
+      background: [28, 22, 19],
+      cardBg: [40, 32, 26],
+      text: [248, 237, 219],
+      muted: [190, 170, 144],
+      accent: [245, 190, 101],
+      accentSoft: [62, 42, 22],
+      border: [120, 86, 46],
+    };
+  }
+  if (isValidThemePalette(theme)) {
+    const meta = THEME_PALETTE_MAP[theme];
+    if (lightPaper) {
+      return {
+        background: meta.pdfPaperBg,
+        cardBg: [255, 255, 255],
+        text: hexToRgb(meta.light.textPrimary),
+        muted: hexToRgb(meta.light.textMuted),
+        accent: meta.pdfAccent,
+        accentSoft: meta.pdfAccentSoft,
+        border: hexToRgb(meta.light.borderSubtle),
+      };
+    }
+    return {
+      background: hexToRgb(meta.dark.bgApp),
+      cardBg: hexToRgb(meta.dark.bgCard),
+      text: hexToRgb(meta.dark.textPrimary),
+      muted: hexToRgb(meta.dark.textMuted),
+      accent: hexToRgb(meta.dark.accentHighlight),
+      accentSoft: hexToRgb(meta.dark.badgeBg),
+      border: hexToRgb(meta.dark.borderAccent),
+    };
+  }
+  return resolvePdfColors('parchment', true);
+}
 
 const ATTRIBUTES = {
   agility: 'Agilidade',
@@ -81,7 +180,7 @@ export async function generatePdf(monsters: Monster[], template: PdfTemplate, op
   try {
     const card = template === 'card';
     const pdf = new jsPDF({ unit: 'mm', format: card ? [70, 120] : 'a4', compress: true, putOnlyUsedFonts: true });
-    const theme = themes[options.theme ?? 'parchment'];
+    const colors = resolvePdfColors(options.theme ?? 'parchment', options.lightPaper !== false);
     const width = pdf.internal.pageSize.getWidth();
     const height = pdf.internal.pageSize.getHeight();
     const margin = card ? 6 : 13;
@@ -90,24 +189,60 @@ export async function generatePdf(monsters: Monster[], template: PdfTemplate, op
 
     const newPage = (add = true) => {
       if (add) pdf.addPage();
-      pdf.setFillColor(theme.background);
+      pdf.setFillColor(...colors.background);
       pdf.rect(0, 0, width, height, 'F');
-      pdf.setDrawColor(theme.accent);
+      pdf.setDrawColor(...colors.border);
+      pdf.setLineWidth(0.5);
       pdf.rect(3, 3, width - 6, height - 6, 'S');
+      pdf.setDrawColor(...colors.accent);
+      pdf.setLineWidth(0.25);
+      pdf.rect(4.2, 4.2, width - 8.4, height - 8.4, 'S');
       y = margin + 3;
     };
 
     function write(value: string, size: number, heading = false) {
+      const safe = pdfSafe(value);
+      if (!safe) return;
       pdf.setFont(heading ? 'times' : 'helvetica', heading ? 'bold' : 'normal');
       pdf.setFontSize(size);
-      pdf.setTextColor(heading ? theme.accent : theme.text);
+      pdf.setTextColor(...(heading ? colors.accent : colors.text));
       const lineHeight = size * 0.46;
-      const lines: string[] = pdf.splitTextToSize(value, textWidth);
+      const lines: string[] = pdf.splitTextToSize(safe, textWidth);
       for (const line of lines) {
         if (y + lineHeight > height - margin) newPage();
         y += lineHeight;
         pdf.text(line, margin, y);
       }
+    }
+
+    function drawCombatStrip(monster: Monster) {
+      const items = [
+        { label: 'MOV', value: pdfSafe(monster.movement) },
+        { label: 'APARAR', value: pdfSafe(monster.parry) },
+        { label: 'RESIST.', value: pdfSafe(monster.toughness) },
+        { label: 'TAM.', value: pdfSafe(monster.size !== undefined ? (monster.size > 0 ? `+${monster.size}` : monster.size) : 0) },
+      ];
+      const boxH = card ? 11 : 14;
+      const gap = 2;
+      const boxW = (textWidth - gap * (items.length - 1)) / items.length;
+      if (y + boxH + 3 > height - margin) newPage();
+      y += 2;
+      items.forEach((item, idx) => {
+        const bx = margin + idx * (boxW + gap);
+        pdf.setFillColor(...colors.cardBg);
+        pdf.setDrawColor(...colors.border);
+        pdf.setLineWidth(0.3);
+        pdf.roundedRect(bx, y, boxW, boxH, 1.5, 1.5, 'FD');
+        pdf.setFont('helvetica', 'bold');
+        pdf.setFontSize(card ? 5.5 : 6.5);
+        pdf.setTextColor(...colors.muted);
+        pdf.text(item.label, bx + boxW / 2, y + (card ? 4 : 5), { align: 'center' });
+        pdf.setFont('helvetica', 'bold');
+        pdf.setFontSize(card ? 8.5 : 11);
+        pdf.setTextColor(...colors.accent);
+        pdf.text(item.value || '-', bx + boxW / 2, y + (card ? 9 : 11.2), { align: 'center' });
+      });
+      y += boxH + 3;
     }
 
     function section(label: string, content?: string) {
@@ -137,29 +272,24 @@ export async function generatePdf(monsters: Monster[], template: PdfTemplate, op
       const h = image.height * scale;
       if (y + h + 3 > height - margin) newPage();
       const alias = existing?.alias ?? `portrait-${portraits.size}`;
-      // jsPDF accepts a registered alias in place of the image data on subsequent pages.
       pdf.addImage(data ?? alias, 'JPEG', (width - w) / 2, y + 3, w, h, alias, 'FAST');
       portraits.set(url, { alias, width: image.width, height: image.height });
       y += h + 5;
     }
-
-    const combatLine = (monster: Monster) => [
-      `Movimentação: ${monster.movement}`, `Aparar: ${monster.parry}`, `Resistência: ${monster.toughness}`,
-      ...(monster.size === undefined ? [] : [`Tamanho: ${monster.size}`]),
-    ].join('  |  ');
 
     newPage(false);
     if (template === 'simple') write('Lista Rápida do Mestre', 22, true);
 
     for (const [index, monster] of monsters.entries()) {
       if (template !== 'simple' && index > 0) newPage();
-      if (template === 'simple' && y + 20 > height - margin) newPage();
+      if (template === 'simple' && y + 24 > height - margin) newPage();
       y += 2;
+      const badge = monster.referenceOnly ? '[MODELO]' : monster.isWildCard ? '[CARTA SELVAGEM]' : '[EXTRA]';
       write(monster.name, card ? 16 : template === 'simple' ? 14 : 24, true);
-      write([monster.race, monster.archetype, monster.isWildCard ? 'Carta Selvagem' : 'Extra'].filter(Boolean).join('  |  '), card ? 9 : 10);
+      write([monster.race, monster.archetype, badge].filter(Boolean).join('  |  '), card ? 8.5 : 10);
 
       if (template !== 'simple') await addPortrait(monster.imageUrl);
-      write(combatLine(monster), card ? 9 : 11);
+      drawCombatStrip(monster);
       if (template === 'simple') continue;
 
       const attributes = Object.entries(ATTRIBUTES).map(([key, label]) =>

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --breakpoint-xs: 24rem;
@@ -127,196 +128,33 @@
 }
 
 /* ========================================================
-   THEME PALETTES (CSS CUSTOM PROPERTIES ENGINE)
+   THEME PALETTES (CSS CUSTOM PROPERTIES ENGINE — 20 TEMAS × 2 MODOS)
+   Os valores ativos são aplicados dinamicamente em :root por
+   services/themeService.ts (applyThemePaletteVars).
+   Abaixo fica apenas o fallback inicial (Clássico Pulp • Noturno).
    ======================================================== */
 
-/* 1. MODO NOTURNO - Grimório Sombrio (Padrão SWADE) */
-:root,
-html[data-theme="grimorio"] {
-  --bg-app: #0c0a09;
-  --bg-surface: #141210;
-  --bg-card: #1c1917;
-  --bg-subtle: #292524;
-  --bg-hover: #292524;
-  --bg-input: #141210;
-  --border-base: #292524;
-  --border-subtle: #44403c;
-  --border-accent: #78350f;
-  --text-primary: #f5f5f4;
-  --text-secondary: #d6d3d1;
-  --text-muted: #a8a29e;
-  --text-dim: #a8a29e;
-  --accent-title: #fef08a;
-  --accent-highlight: #f59e0b;
-  --badge-bg: #451a03;
-  --badge-text: #fde68a;
-  --scrollbar-thumb: #33180b;
-  --modal-backdrop: rgba(0, 0, 0, 0.85);
-}
-
-/* 2. MODO NOTURNO - Floresta Ancestral */
-html[data-theme="floresta"] {
-  --bg-app: #06120a;
-  --bg-surface: #0a1b10;
-  --bg-card: #0f2618;
-  --bg-subtle: #173824;
-  --bg-hover: #173824;
-  --bg-input: #0a1b10;
-  --border-base: #173824;
-  --border-subtle: #225134;
-  --border-accent: #059669;
-  --text-primary: #f0fdf4;
-  --text-secondary: #bbf7d0;
-  --text-muted: #86efac;
-  --text-dim: #4ade80;
-  --accent-title: #6ee7b7;
-  --accent-highlight: #10b981;
-  --badge-bg: #064e3b;
-  --badge-text: #a7f3d0;
-  --scrollbar-thumb: #0f3d23;
-  --modal-backdrop: rgba(3, 12, 6, 0.88);
-}
-
-/* 3. MODO NOTURNO - Cripta & Sangue */
-html[data-theme="horror"] {
-  --bg-app: #0d0608;
-  --bg-surface: #170a0f;
-  --bg-card: #220e16;
-  --bg-subtle: #361421;
-  --bg-hover: #361421;
-  --bg-input: #170a0f;
-  --border-base: #361421;
-  --border-subtle: #50192e;
-  --border-accent: #991b1b;
-  --text-primary: #fff1f2;
-  --text-secondary: #fecdd3;
-  --text-muted: #fda4af;
-  --text-dim: #fb7185;
-  --accent-title: #fca5a5;
-  --accent-highlight: #ef4444;
-  --badge-bg: #450a15;
-  --badge-text: #fecdd3;
-  --scrollbar-thumb: #3d0c17;
-  --modal-backdrop: rgba(10, 4, 7, 0.88);
-}
-
-/* 4. MODO NOTURNO - Noite de Aço */
-html[data-theme="aco"] {
-  --bg-app: #080d16;
-  --bg-surface: #0f172a;
-  --bg-card: #1e293b;
-  --bg-subtle: #334155;
-  --bg-hover: #334155;
-  --bg-input: #0f172a;
-  --border-base: #334155;
-  --border-subtle: #475569;
-  --border-accent: #0284c7;
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --text-dim: #64748b;
-  --accent-title: #7dd3fc;
-  --accent-highlight: #38bdf8;
-  --badge-bg: #082f49;
-  --badge-text: #bae6fd;
-  --scrollbar-thumb: #1e3a5f;
-  --modal-backdrop: rgba(5, 9, 16, 0.88);
-}
-
-/* ========================================================
-   MODO DIURNO (PERGAMINHOS CONFORTÁVEIS - SEM BRANCO ESTOURADO!)
-   ======================================================== */
-
-/* 5. MODO DIURNO - Pergaminho Nobre */
-html[data-theme="pergaminho"] {
-  --bg-app: #f4ecdc;
-  --bg-surface: #fbf7ee;
-  --bg-card: #faf4e8;
-  --bg-subtle: #ebdcc3;
-  --bg-hover: #ebdcc3;
-  --bg-input: #ffffff;
-  --border-base: #d8c3a1;
-  --border-subtle: #c7ad86;
-  --border-accent: #997340;
-  --text-primary: #23150b;
-  --text-secondary: #3b2314;
-  --text-muted: #613e25;
-  --text-dim: #845a39;
-  --accent-title: #7f2405;
-  --accent-highlight: #9a3412;
-  --badge-bg: #eddabf;
-  --badge-text: #7c2d12;
-  --scrollbar-thumb: #b89c74;
-  --modal-backdrop: rgba(35, 21, 11, 0.65);
-}
-
-/* 6. MODO DIURNO - Cartografia do Sertão */
-html[data-theme="sertao"] {
-  --bg-app: #f4ecde;
-  --bg-surface: #fcf7f0;
-  --bg-card: #f9f2e7;
-  --bg-subtle: #e9dac4;
-  --bg-hover: #e9dac4;
-  --bg-input: #ffffff;
-  --border-base: #d2b592;
-  --border-subtle: #bd9b70;
-  --border-accent: #a0431b;
-  --text-primary: #211206;
-  --text-secondary: #3a210d;
-  --text-muted: #613819;
-  --text-dim: #865228;
-  --accent-title: #993810;
-  --accent-highlight: #c2410c;
-  --badge-bg: #ebd8be;
-  --badge-text: #7c2d12;
-  --scrollbar-thumb: #b89366;
-  --modal-backdrop: rgba(33, 18, 6, 0.65);
-}
-
-/* 7. MODO DIURNO - Herbalista da Alvorada */
-html[data-theme="alvorada"] {
-  --bg-app: #eef3ee;
-  --bg-surface: #f9fbf9;
-  --bg-card: #f3f7f3;
-  --bg-subtle: #dbe7dc;
-  --bg-hover: #dbe7dc;
-  --bg-input: #ffffff;
-  --border-base: #b8cfbd;
-  --border-subtle: #9cbda2;
-  --border-accent: #2e633d;
-  --text-primary: #0f2316;
-  --text-secondary: #1a3c26;
-  --text-muted: #335e41;
-  --text-dim: #4f7e5f;
-  --accent-title: #1e5230;
-  --accent-highlight: #15803d;
-  --badge-bg: #d7e7d9;
-  --badge-text: #14532d;
-  --scrollbar-thumb: #97bca0;
-  --modal-backdrop: rgba(15, 35, 22, 0.65);
-}
-
-/* 8. MODO DIURNO - Tomo Real de Marfim */
-html[data-theme="marfim"] {
-  --bg-app: #f6f4ed;
-  --bg-surface: #fdfdfb;
-  --bg-card: #faf8f2;
-  --bg-subtle: #eae5d6;
-  --bg-hover: #eae5d6;
-  --bg-input: #ffffff;
-  --border-base: #d2cbba;
-  --border-subtle: #bbb19a;
-  --border-accent: #1e40af;
-  --text-primary: #111827;
-  --text-secondary: #1f2937;
-  --text-muted: #4b5563;
-  --text-dim: #6b7280;
-  --accent-title: #1e3a8a;
-  --accent-highlight: #2563eb;
-  --badge-bg: #dbeafe;
-  --badge-text: #1e40af;
-  --scrollbar-thumb: #b8b09c;
-  --modal-backdrop: rgba(17, 24, 39, 0.65);
+:root {
+  --bg-app: #14100C;
+  --bg-surface: #1D1711;
+  --bg-card: #261E15;
+  --bg-subtle: #35291C;
+  --bg-hover: #413222;
+  --bg-input: #1A140E;
+  --border-base: #33281D;
+  --border-subtle: #4E3D2B;
+  --border-accent: #B47B2B;
+  --text-primary: #F6ECD6;
+  --text-secondary: #E3D2B4;
+  --text-muted: #B9A486;
+  --text-dim: #9E8A6E;
+  --accent-title: #F5D08A;
+  --accent-highlight: #E8A84A;
+  --badge-bg: #3E2610;
+  --badge-text: #FDE6B8;
+  --scrollbar-thumb: #433220;
+  --modal-backdrop: rgba(12, 9, 6, 0.86);
+  --swade-glow: rgba(232, 168, 74, 0.18);
 }
 
 /* ========================================================
@@ -753,3 +591,68 @@ html[data-mode="diurno"] .app-shell [class*="text-purple-400"] { color: #6b218a 
 .reference-term:hover { color: var(--accent-highlight); }
 .reference-dialog { overflow-wrap: anywhere; }
 .reference-dialog [aria-pressed="true"] { box-shadow: inset 4px 0 var(--accent-highlight); }
+
+/* ========================================================
+   CAMADA TEMÁTICA SWADE (ESCUDOS, CARTA SELVAGEM & CAIXAS)
+   ======================================================== */
+.theme-swade-shield {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 4.2rem;
+  min-height: 4.35rem;
+  padding: 0.4rem 0.65rem 0.6rem;
+  clip-path: polygon(50% 0%, 96% 12%, 92% 66%, 50% 100%, 8% 66%, 4% 12%);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent-highlight) 88%, #ffffff) 0%, var(--border-accent) 62%, color-mix(in srgb, var(--border-accent) 76%, #000000) 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 14px -5px rgba(0, 0, 0, 0.45);
+}
+.theme-swade-shield--tough {
+  clip-path: polygon(16% 0%, 84% 0%, 100% 24%, 92% 76%, 50% 100%, 8% 76%, 0% 24%);
+}
+.theme-swade-shield::before {
+  content: '';
+  position: absolute;
+  inset: 2.5px;
+  clip-path: inherit;
+  background: color-mix(in srgb, var(--bg-card) 86%, var(--border-accent));
+  pointer-events: none;
+  z-index: 0;
+}
+.theme-swade-shield > * {
+  position: relative;
+  z-index: 1;
+}
+html[data-palette="limpo"] .theme-swade-shield {
+  clip-path: none;
+  border-radius: 0.75rem;
+  border: 1.5px solid var(--border-accent);
+  background: var(--bg-card);
+  box-shadow: none;
+}
+html[data-palette="limpo"] .theme-swade-shield::before {
+  display: none;
+}
+
+.theme-stat-box {
+  background: linear-gradient(180deg, var(--bg-card) 0%, color-mix(in srgb, var(--bg-surface) 92%, var(--border-accent)) 100%);
+  border: 1.5px solid color-mix(in srgb, var(--border-subtle) 85%, var(--border-accent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--border-accent) 12%, transparent), 0 3px 10px -6px rgba(0, 0, 0, 0.35);
+}
+html[data-palette="herois"] .theme-stat-box,
+html[data-palette="herois"] .theme-wildcard-frame {
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--border-accent) 70%, #000000);
+}
+
+.theme-wildcard-frame {
+  border: 2px solid var(--accent-highlight) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-highlight) 22%, transparent), 0 12px 28px -12px var(--swade-glow);
+}
+
+.theme-portrait-frame {
+  border: 2px solid color-mix(in srgb, var(--border-accent) 75%, var(--accent-highlight));
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.45), inset 0 0 0 1px color-mix(in srgb, var(--accent-highlight) 25%, transparent);
+}
+

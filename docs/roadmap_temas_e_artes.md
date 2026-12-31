@@ -1,6 +1,6 @@
 # Roadmap Mestre de Temas, Tipografia, Artes & PDF — Bestiário de Lendas (SWADE)
 
-> **Status:** Planejamento arquitetural e artístico concluído — **nenhum código de produção nem dado foi alterado nesta etapa**.
+> **Status:** **Onda 0 + Onda 1 + correções críticas concluídas** (motor de 20 temas × 2 modos independentes, `THEME_SKINS`/`ThemeBackdrop`, `ThemeModal`, `offlineAssets`, `pdfSafe()` + tema independente no PDF, fallback sem texto em inglês, escudos SWADE, moldura Carta Selvagem e Lightbox fullscreen de arte para jogadores). Próximos passos: fontes OFL extras (Onda 2), `cards-a4` + skins flagships em WebP/JPG (Onda 3) e demais temas + retratos *borderless* (Onda 4).
 >
 > **Objetivo:** Alinhar e elevar o **Bestiário de Lendas** (`BestiarioSwade`) ao mesmo padrão de suntuosidade visual, acabamento, tipografia, leitura relâmpago e exportação em PDF/cartões do **`Forja-2024`**, adaptado integralmente à identidade *pulp*/cinematográfica e aos múltiplos cenários de **Savage Worlds — Edição Aventura (SWADE)**.
 
@@ -477,68 +477,70 @@ CRITICAL: FULL-BLEED scene with NO border, NO card frame, NO decorative corners,
 
 ## 6. Checklist de Evolução de Código (sem quebrar dados/regras)
 
-- [ ] **Temas & Eixos Independentes** (`services/themeService.ts` → `services/themes.ts` + migração `localStorage`):
-  - [ ] Separar `mode: 'diurno' | 'noturno'` de `palette: ThemePalette` (20 temas em 5 `ThemeGroup`).
-  - [ ] Garantir migração transparente de chaves antigas (`grimorio`/`pergaminho` → `pulp`, `alvorada` → `floresta`, `sertao` → `deadlands`, `aco`/`marfim` → `fantasia`).
-  - [ ] Atualizar `html[data-palette]` + `html.dark` / `html[data-mode]` em paralelo para compatibilidade com CSS e testes existentes.
-- [ ] **Skins & Fallback Vetorial** (`services/themeSkins.ts` + `components/ThemeBackdrop.tsx`):
-  - [ ] Criar registry `THEME_SKINS` com `pageBg`, `cornerTl/Tr/Bl/Br`, `pdfBgA4`, `pdfCardBorderRgb`, `pdfCardBgRgb`, `decorStyle`.
-  - [ ] Implementar fallback SVG leve para todos os 19 temas não-limpos.
-  - [ ] Garantir `showCorners={false}` quando uma ficha estiver aberta (não duplicar cantos) e `pointer-events-none select-none no-print` em todas as camadas decorativas.
-- [ ] **Refatoração do `ThemeModal.tsx`:**
-  - [ ] Remover `bg-stone-950` / `amber-*` hardcoded (seguir variáveis do tema ativo).
-  - [ ] Agrupar os 20 temas por `ThemeGroup`, com swatch duplo, prévia de escudo/dado, selo *"Ilustrado"* vs *"Vetorial"* e toggle separado Claro/Escuro + *"Seguir sistema"*.
+- [x] **Temas & Eixos Independentes** (`services/themeService.ts` + migração `localStorage`):
+  - [x] Separar `mode: 'diurno' | 'noturno'` de `palette: ThemePalette` (20 temas em 5 `ThemeGroup`).
+  - [x] Garantir migração transparente de chaves antigas (`grimorio`/`pergaminho` → `pulp`, `alvorada` → `floresta`, `sertao` → `deadlands`, `aco`/`marfim` → `fantasia`).
+  - [x] Atualizar `html[data-palette]` + `html[data-theme]` + `html.dark` / `html[data-mode]` em paralelo para compatibilidade com CSS e testes existentes.
+- [x] **Skins & Fallback Vetorial** (`services/themeSkins.ts` + `components/ThemeBackdrop.tsx`):
+  - [x] Criar registry `THEME_SKINS` com `pageBg`, `cornerTl/Tr/Bl/Br`, `pdfBgA4`, `pdfCardBorderRgb`, `pdfCardBgRgb`.
+  - [x] Implementar fallback SVG leve para todos os 19 temas não-limpos.
+  - [x] Garantir `showCorners={false}` na tela de criação e `pointer-events-none select-none no-print` em todas as camadas decorativas (na ficha aberta, `cornerTl/Tr/Bl/Br` ficam ancorados na moldura da ficha).
+- [x] **Refatoração do `ThemeModal.tsx`:**
+  - [x] Remover `bg-stone-950` / `amber-*` hardcoded (seguir variáveis do tema ativo).
+  - [x] Agrupar os 20 temas por `ThemeGroup`, com swatch duplo, selo *"Ilustrado"* vs *"Vetorial"* e toggle separado Claro/Escuro + *"Seguir sistema"*.
 - [ ] **Stat Block SWADE de Leitura Relâmpago (`components/Bestiary.tsx` + `index.css`):**
-  - [ ] Selo/moldura clara de **Carta Selvagem** vs **Extra** vs **Referência**.
-  - [ ] Escudos temáticos (`.theme-swade-shield`) para **Movimentação / Aparar / Resistência (Armadura) / Tamanho**.
-  - [ ] Evoluir `.die-badge` para `.theme-stat-box` calibrado nos modos claro e escuro.
-  - [ ] Destacar **Poderes / PP**, **Vantagens**, **Complicações** e **Habilidades Especiais** com divisórias temáticas.
-  - [ ] Preservar `<ReferenceTerm>` e botões com alvo touch ≥ 44px.
+  - [x] Selo/moldura clara de **Carta Selvagem** (`.theme-wildcard-frame`, indicação 3 Ferimentos · d6 Selvagem) vs **Extra** vs **Referência** (borda tracejada).
+  - [x] Escudos temáticos (`.theme-swade-shield`) para **Aparar** e **Resistência** + cards limpos para **Movimentação** e **Tamanho**.
+  - [x] Evoluir `.die-badge` para `.theme-stat-box` calibrado nos modos claro e escuro (com sombra HQ em `herois`).
+  - [ ] Destacar **Poderes / PP**, **Vantagens**, **Complicações** e **Habilidades Especiais** com divisórias temáticas refinadas (Onda 2).
+  - [x] Preservar `<ReferenceTerm>` e botões com alvo touch ≥ 44px.
 - [ ] **Tipografia Dinâmica:**
   - [ ] Instalar pacote enxuto de ~6–7 Google Fonts OFL (`@fontsource/*`) na Onda 2.
   - [ ] Associar `--font-display`, `--font-body` e `--font-dice` por tema (mantendo opção do usuário de sobrepor para *"Tático & Nítido"* / *"Apenas leitura"* para acessibilidade).
 - [ ] **Artes & Modo Jogadores:**
-  - [ ] Substituir `FALLBACK_MONSTER_IMAGE` por SVGs temáticos sem texto por cenário/família.
-  - [ ] Adicionar **Lightbox Fullscreen sem estatísticas** ao tocar no retrato da ficha aberta (integrado ao `useBackNavigation` do Android e toggle opcional de nome/navegação no encontro).
-  - [ ] Moldura `.theme-portrait-frame` com recorte opcional sutil para retratos `304×304` que possuem borda queimada.
+  - [x] Substituir `FALLBACK_MONSTER_IMAGE` com texto em inglês (`"SWADE BESTIARY"`) por emblema SVG limpo sem texto alinhado à identidade do app.
+  - [ ] Evoluir o fallback para variantes temáticas por cenário/família (Onda 2).
+  - [x] Adicionar **Lightbox Fullscreen sem estatísticas** ao tocar no retrato da ficha aberta (integrado ao `useBackNavigation` do Android e toggle opcional de mostrar/ocultar nome).
+  - [x] Moldura `.theme-portrait-frame` aplicada ao retrato da ficha.
   - [ ] Flag `--borderless` opcional em `scripts/render-portraits.py` (para regeneração limpa na Onda 4).
-- [ ] **Exportação PDF & Cartões (`services/pdfService.ts` + `PrintModal`):**
-  - [ ] Portar `pdfSafe()` do `Forja-2024` (preservar acentos PT-BR, evitar mojibake).
-  - [ ] Seletor de **tema do PDF independente** do tema do app + opção *"Fundo claro (economia de tinta)"*.
-  - [ ] Cache em memória + alias único jsPDF para `pdf-a4-bg.jpg`.
-  - [ ] Novo formato **Grade de Cartões em A4 (`cards-a4`)** com marcas de corte e verso opcional.
-  - [ ] Atualizar `docs/IMPLANTATION_PLAN.md` (que ainda cita "8 temas") após a Onda 1.
+- [ ] **Exportação PDF & Cartões (`services/pdfService.ts` + `PrintModal` / `SingleMonsterPdfModal`):**
+  - [x] Portar `pdfSafe()` do `Forja-2024` (preservar acentos PT-BR, evitar mojibake).
+  - [x] Seletor de **tema do PDF independente** do tema do app com as 20 paletas (modo papel claro por padrão para impressão).
+  - [x] Faixa visual de combate (`MOV / APARAR / RESIST. / TAM.`) e dupla moldura vetorial no PDF.
+  - [ ] Cache em memória + alias único jsPDF para `pdf-a4-bg.jpg` (Onda 3, junto aos assets flagship).
+  - [ ] Novo formato **Grade de Cartões em A4 (`cards-a4`)** com marcas de corte e verso opcional (Onda 3).
+  - [x] Atualizar `docs/IMPLANTATION_PLAN.md` (substituindo referência antiga a "8 temas").
 - [ ] **Offline / Capacitor:**
-  - [ ] Atualizar `vite.config.ts` (`offlineAssets`) e `services/offlineWorker.js` para cachear `.webp`/`.jpg` de skins com hash.
-  - [ ] Conferir peso final de `dist/` e APK antes de cada release de teste.
+  - [x] Atualizar `vite.config.ts` (`offlineAssets`) para precachear `.webp/.jpg/.jpeg/.png` emitidos pelo Vite.
+  - [ ] Conferir peso final de `dist/` e APK após gerar as skins flagship da Onda 3.
 
 ---
 
 ## 7. Plano de Execução em Ondas (Onda 0 → Onda 4)
 
-### Onda 0 — Fundação & Diagnóstico *(concluída com este documento)*
+### Onda 0 — Fundação & Diagnóstico *(concluída)*
 - [x] Inspeção de `Forja-2024` e `BestiarioSwade` (código, assets reais e histórico Git).
 - [x] Criação deste roadmap mestre (`docs/roadmap_temas_e_artes.md`).
-- [ ] Aprovação da lista final de temas e das fontes OFL antes de iniciar a Onda 1.
+- [x] Lista inicial de 20 temas aprovada com execução imediata da Onda 1.
 
-### Onda 1 — Arquitetura de Temas (2 eixos), 20 Paletas & Fallbacks Vetoriais
-- [ ] Implementar `services/themes.ts` (20 temas em 5 grupos, Claro/Escuro independentes, migração segura do `localStorage`).
-- [ ] Implementar `services/themeSkins.ts` + `components/ThemeBackdrop.tsx` com fallback vetorial leve para os 19 temas.
-- [ ] Reestilizar `components/ThemeModal.tsx` usando variáveis do tema ativo e agrupamento por `ThemeGroup`.
-- [ ] Atualizar `vite.config.ts` e `services/offlineWorker.js` para suportar assets de skin offline.
-- [ ] Escrever testes unitários equivalentes a `Forja-2024/src/data/themes.test.ts`.
+### Onda 1 — Arquitetura de Temas (2 eixos), 20 Paletas & Fallbacks Vetoriais *(concluída)*
+- [x] Implementar `services/themeService.ts` (20 temas em 5 grupos, Claro/Escuro independentes, migração segura do `localStorage` mantendo aliases legados).
+- [x] Implementar `services/themeSkins.ts` + `components/ThemeBackdrop.tsx` com fallback vetorial leve para os 19 temas não-limpos.
+- [x] Reestilizar `components/ThemeModal.tsx` usando variáveis do tema ativo e agrupamento por `ThemeGroup`.
+- [x] Atualizar `vite.config.ts` para precachear assets `.webp/.jpg/.jpeg/.png` de skins offline.
+- [x] Escrever testes unitários `tests/themes.test.mjs` (`npm run test:themes`) — 5/5 passando.
+- [x] Correções críticas antecipadas: `pdfSafe()`, seletor independente das 20 paletas no PDF, fallback SVG sem texto em inglês, escudos SWADE, moldura Carta Selvagem, `.theme-stat-box` e Lightbox fullscreen de arte para jogadores.
 
-### Onda 2 — Leitura Relâmpago SWADE, Tipografia & Modo Arte para Jogadores
+### Onda 2 — Tipografia OFL Extra & Acabamento Fino SWADE
 - [ ] Instalar o lote enxuto de `@fontsource/*` (`latin` + `latin-ext`) e validar acentuação PT-BR (`áàâãéêíóôõúüç`) em cada tema.
-- [ ] Implementar escudos de **Movimentação / Aparar / Resistência (Armadura) / Tamanho**, selo distinto **Carta Selvagem vs Extra**, caixas `d4–d12+` e divisórias temáticas em `components/Bestiary.tsx`.
-- [ ] Implementar **Lightbox de Arte em Tela Cheia** (zero estatísticas) ao tocar no retrato + `FALLBACK_MONSTER_IMAGE` temático por cenário.
-- [ ] Validar contraste AA (Axe), `320/390/768/1440 px` e teclado Android.
+- [ ] Refinar divisórias temáticas de **Poderes / PP**, **Vantagens**, **Complicações** e **Habilidades Especiais** em `components/Bestiary.tsx`.
+- [ ] Evoluir `FALLBACK_MONSTER_IMAGE` com variantes SVG por cenário/família.
+- [ ] Validar contraste AA (Axe), `320/390/768/1440 px`, Playwright e teclado Android.
 
 ### Onda 3 — PDF A4 Pintado, Cartões em Grade & Skins Flagships
-- [ ] Portar `pdfSafe()`, cache/alias de fundo A4 e seletor de **tema independente do PDF**.
-- [ ] Implementar `cards-a4` (grade imprimível com marcas de corte) e melhorar `complete`/`simple`/`card` com escudos e selo Carta Selvagem.
+- [ ] Implementar cache/alias de fundo A4 (`pdf-a4-bg.jpg`) e formato `cards-a4` (grade imprimível com marcas de corte e verso opcional).
 - [ ] Gerar e otimizar os **5 temas flagship** (A4 → recorte das 4 quinas RGBA → `page-bg.webp`): `pulp`, `fantasia`, `floresta`, `horror`, `scifi`.
-- [ ] Atualizar `docs/IMPLANTATION_PLAN.md` e validar tamanho final de `dist/` / APK.
+- [ ] Validar tamanho final de `dist/` / APK e desempenho offline no WebView Android.
 
 ### Onda 4 — Expansão Completa das Skins & Retratos *Borderless*
 - [ ] Gerar e otimizar em lotes os **14 temas restantes**:
@@ -552,17 +554,28 @@ CRITICAL: FULL-BLEED scene with NO border, NO card frame, NO decorative corners,
 
 ## 8. Comandos de Verificação & Testes Reais do Projeto
 
-Ao final de **cada onda**, executar a mesma bateria usada no workflow `Build Android APK` + auditorias locais:
+Ao final de **cada onda**, executar a bateria do workflow `Build Android APK` + testes de temas:
 
 ```bash
-python3 -m unittest discover -s tests -v
+npm run test:themes
 npm run test:back
 npm run test:templates
 npm run test:combat
 npm run test:references
+python3 -m unittest discover -s tests -v
 npx --no-install tsc --noEmit
 npm run build
 ```
+
+**Última execução validada (Onda 1 + correções críticas):**
+- `npm run test:themes`: **5/5** ✅
+- `npm run test:back`: **5/5** ✅
+- `npm run test:templates`: **6/6** ✅
+- `npm run test:combat`: **9/9** ✅
+- `npm run test:references`: **8/8** ✅
+- `python3 -m unittest discover -s tests -v`: **4/4** ✅
+- `npx --no-install tsc --noEmit`: **0 erros** ✅
+- `npm run build`: **sucesso** (`dist/offline.js` gerado em 7,57 s) ✅
 
 Quando houver Vite/Playwright disponíveis, rodar também os testes de navegador:
 - `tests/usability.browser.mjs` (busca, paginação, aparência claro/escuro, sem overflow em 320/390/768/1440 px)

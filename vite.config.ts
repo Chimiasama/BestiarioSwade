@@ -12,7 +12,7 @@ function offlineAssets(): Plugin {
     generateBundle(_options, bundle) {
       const worker = readFileSync(new URL('./services/offlineWorker.js', import.meta.url), 'utf8');
       const urls = ['index.html', 'book-creature.svg', 'bestiary-icon.svg', ...Object.keys(bundle).filter(name =>
-        /\.(?:js|css|woff2?)$/.test(name),
+        /\.(?:js|css|woff2?|webp|jpe?g|png)$/.test(name),
       )];
       const hash = createHash('sha256')
         .update(JSON.stringify(urls))

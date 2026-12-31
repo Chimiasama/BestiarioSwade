@@ -48,5 +48,5 @@ Este documento estabelece o roteiro técnico e arquitetural de implantação par
 
 ## 🔍 **Critérios de Validação e Qualidade**
 - Todos os componentes devem compilar sem erros de TypeScript.
-- Compatibilidade total com os 8 temas (diurnos e noturnos).
+- Compatibilidade total com os **20 temas × 2 modos independentes (diurno e noturno)** — ver [roadmap_temas_e_artes.md](roadmap_temas_e_artes.md).
 - Responsividade garantida em dispositivos móveis e desktops.

@@ -1,19 +1,19 @@
+import React from 'react';
+import { Palette, X, Type, Check, Sparkles, Moon, Sun, Eye, Layers } from 'lucide-react';
 import { useDialogAccessibility } from '../hooks/useDialogAccessibility';
 import { useBackNavigation } from '../hooks/useBackNavigation';
-import React from 'react';
-import { 
-  ThemeMode,
-  AppTheme, 
-  AppFontFamily, 
-  AppFontSize, 
-  ThemeSettings, 
-  THEME_OPTIONS, 
-  FONT_OPTIONS, 
+import {
+  type ThemeMode,
+  type ThemePalette,
+  type ThemeSettings,
+  THEME_GROUPS,
+  THEME_PALETTES,
+  THEME_PALETTE_MAP,
+  FONT_OPTIONS,
   FONT_SIZE_OPTIONS,
-  THEME_PAIRS,
   getSystemThemeMode,
 } from '../services/themeService';
-import { Palette, X, Type, Check, Sparkles, Moon, Sun, Eye } from 'lucide-react';
+import { hasIllustratedSkin } from '../services/themeSkins';
 
 interface ThemeModalProps {
   isOpen: boolean;
@@ -34,312 +34,394 @@ export const ThemeModal: React.FC<ThemeModalProps> = ({
   if (!isOpen) return null;
 
   const currentMode: ThemeMode = settings.mode;
+  const activePaletteMeta = THEME_PALETTE_MAP[settings.palette] ?? THEME_PALETTE_MAP.pulp;
 
   const handleModeChange = (newMode: ThemeMode) => {
-    if (newMode === currentMode) return;
-    const targetTheme = newMode === 'diurno' 
-      ? (settings.dayTheme || THEME_PAIRS[settings.theme] || 'pergaminho')
-      : (settings.nightTheme || THEME_PAIRS[settings.theme] || 'grimorio');
-
+    if (newMode === currentMode && settings.followSystem === false) return;
     onUpdateSettings({
       ...settings,
       followSystem: false,
       mode: newMode,
-      theme: targetTheme,
-      ...(newMode === 'diurno' ? { dayTheme: targetTheme } : { nightTheme: targetTheme }),
     });
   };
 
-  const handleSelectTheme = (optId: AppTheme, optMode: ThemeMode) => {
+  const handleSelectPalette = (paletteId: ThemePalette) => {
     onUpdateSettings({
       ...settings,
-      followSystem: false,
-      theme: optId,
-      mode: optMode,
-      ...(optMode === 'diurno' ? { dayTheme: optId } : { nightTheme: optId }),
+      palette: paletteId,
+      theme: paletteId,
+      nightTheme: paletteId,
+      dayTheme: paletteId,
     });
   };
 
-  // Filter options by current active mode
-  const currentThemes = THEME_OPTIONS.filter((opt) => opt.mode === currentMode);
-
   return (
-    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Aparência do Grimório" tabIndex={-1} className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-      <div 
-        className="bg-stone-950 border border-amber-600/50 rounded-2xl max-w-xl w-full p-4 sm:p-6 shadow-2xl shadow-amber-950/40 relative overflow-hidden flex flex-col max-h-[90dvh]"
+    <div
+      ref={dialogRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Aparência do Grimório"
+      tabIndex={-1}
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 backdrop-blur-sm animate-fadeIn"
+      style={{ backgroundColor: 'var(--modal-backdrop)' }}
+      onClick={onClose}
+    >
+      <div
+        className="rounded-2xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl relative overflow-hidden flex flex-col max-h-[90dvh] border"
+        style={{
+          backgroundColor: 'var(--bg-surface)',
+          borderColor: 'var(--border-accent)',
+          color: 'var(--text-primary)',
+        }}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Glow ambient background */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-amber-600/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
+        <div
+          aria-hidden="true"
+          className="absolute top-0 right-0 w-72 h-72 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20 opacity-60"
+          style={{ backgroundColor: 'var(--swade-glow)' }}
+        />
 
-        {/* Modal Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-stone-800 shrink-0">
+        {/* Cabeçalho */}
+        <div
+          className="relative flex items-center justify-between pb-4 border-b shrink-0"
+          style={{ borderColor: 'var(--border-base)' }}
+        >
           <div className="flex items-center gap-2.5">
-            <div className="p-2 bg-amber-950/80 border border-amber-600/60 rounded-xl text-amber-400">
+            <div
+              className="p-2 rounded-xl border"
+              style={{
+                backgroundColor: 'var(--badge-bg)',
+                borderColor: 'var(--border-accent)',
+                color: 'var(--accent-highlight)',
+              }}
+            >
               <Palette className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="font-cinzel text-lg font-bold text-amber-200">
+              <h2 className="font-cinzel text-lg font-bold" style={{ color: 'var(--accent-title)' }}>
                 Aparência do Grimório
               </h2>
-              <p className="text-xs text-stone-400 font-crimson">
-                Modo diurno & noturno com proteção visual, paletas imersivas e tipografia
+              <p className="text-xs font-crimson" style={{ color: 'var(--text-muted)' }}>
+                Dois eixos independentes: Iluminação × 20 Temas de Savage Worlds
               </p>
             </div>
           </div>
-          <button aria-label="Fechar janela"
+          <button
+            type="button"
+            aria-label="Fechar janela"
             onClick={onClose}
-            className="p-1.5 text-stone-400 hover:text-stone-200 hover:bg-stone-900 rounded-lg transition-colors"
+            className="min-h-11 min-w-11 flex items-center justify-center rounded-lg border transition-colors"
+            style={{
+              borderColor: 'var(--border-base)',
+              color: 'var(--text-secondary)',
+              backgroundColor: 'var(--bg-card)',
+            }}
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Modal Body */}
-        <div className="space-y-6 py-4 overflow-y-auto pr-1">
-
-          {/* Section 0: Mode Selection (Noturno vs Diurno) */}
-          <div className="space-y-2">
-            <div className="p-2.5 rounded-xl bg-stone-900/90 border border-stone-800 text-xs text-stone-300 flex items-center justify-between">
-              <span className="flex items-center gap-1.5 font-cinzel text-amber-300 font-bold">
-                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                Sincronização Automática
+        {/* Corpo */}
+        <div className="relative space-y-6 py-4 overflow-y-auto pr-1 custom-scrollbar">
+          {/* Eixo 1: Iluminação */}
+          <div className="space-y-2.5">
+            <div className="flex items-center justify-between flex-wrap gap-2">
+              <span
+                className="font-cinzel text-xs font-bold flex items-center gap-1.5 uppercase tracking-wider"
+                style={{ color: 'var(--accent-title)' }}
+              >
+                <Eye className="w-3.5 h-3.5" style={{ color: 'var(--accent-highlight)' }} />
+                1. Iluminação (independente do tema)
               </span>
-              <span className="text-[11px] text-stone-400 font-crimson">
-                Detecta tema claro/escuro do seu dispositivo
+              <span className="text-[11px] font-crimson italic" style={{ color: 'var(--text-muted)' }}>
+                {currentMode === 'diurno' ? 'Diurno (papel suave)' : 'Noturno (matizado no tema)'}
               </span>
             </div>
 
-            <label className="font-cinzel text-xs font-bold text-amber-300 flex items-center justify-between tracking-wider pt-1">
-              <span className="flex items-center gap-1.5 uppercase">
-                <Eye className="w-3.5 h-3.5 text-amber-400" />
-                Iluminação Ativa
-              </span>
-              <span className="text-[10px] text-stone-400 font-crimson normal-case italic">
-                {currentMode === 'diurno' ? 'Modo Diurno (Pergaminho Suave)' : 'Modo Noturno (Escuro Imersivo)'}
-              </span>
-            </label>
-
-            <div className="grid grid-cols-2 gap-3">
-              {/* Noturno */}
+            <div className="grid grid-cols-2 gap-2.5">
               <button
                 type="button"
+                aria-pressed={currentMode === 'noturno'}
                 onClick={() => handleModeChange('noturno')}
-                className={`p-3 rounded-xl border text-left transition-all flex items-start gap-3 relative ${
-                  currentMode === 'noturno'
-                    ? 'border-amber-500 bg-amber-950/40 ring-1 ring-amber-500 shadow-md shadow-amber-950/60'
-                    : 'border-stone-800 bg-stone-900/70 hover:border-stone-700 hover:bg-stone-900'
-                }`}
+                className="p-3 rounded-xl border text-left transition-all flex items-start gap-2.5"
+                style={{
+                  backgroundColor: currentMode === 'noturno' ? 'var(--badge-bg)' : 'var(--bg-card)',
+                  borderColor: currentMode === 'noturno' ? 'var(--accent-highlight)' : 'var(--border-base)',
+                  boxShadow: currentMode === 'noturno' ? '0 0 0 1px var(--accent-highlight)' : undefined,
+                }}
               >
-                <div className="p-2 rounded-lg bg-stone-950 border border-stone-800 text-amber-400 shrink-0 mt-0.5">
-                  <Moon className="w-4 h-4" />
-                </div>
-                <div className="min-w-0 flex-grow">
-                  <div className="flex items-center justify-between">
-                    <span className="font-cinzel text-xs font-bold text-stone-200">
-                      Modo Noturno
+                <Moon className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--accent-highlight)' }} />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="font-cinzel text-xs font-bold" style={{ color: 'var(--text-primary)' }}>
+                      Noturno
                     </span>
                     {currentMode === 'noturno' && (
-                      <Check className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                      <Check className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-highlight)' }} />
                     )}
                   </div>
-                  <p className="text-[11px] text-stone-400 font-crimson mt-0.5 leading-snug">
-                    Fundo escuro obsidiana, iluminação por velas e runas brilhantes.
+                  <p className="text-[11px] font-crimson mt-0.5 leading-snug" style={{ color: 'var(--text-muted)' }}>
+                    Superfícies escuras matizadas na cor do tema.
                   </p>
                 </div>
               </button>
 
-              {/* Diurno */}
               <button
                 type="button"
+                aria-pressed={currentMode === 'diurno'}
                 onClick={() => handleModeChange('diurno')}
-                className={`p-3 rounded-xl border text-left transition-all flex items-start gap-3 relative ${
-                  currentMode === 'diurno'
-                    ? 'border-amber-500 bg-amber-950/40 ring-1 ring-amber-500 shadow-md shadow-amber-950/60'
-                    : 'border-stone-800 bg-stone-900/70 hover:border-stone-700 hover:bg-stone-900'
-                }`}
+                className="p-3 rounded-xl border text-left transition-all flex items-start gap-2.5"
+                style={{
+                  backgroundColor: currentMode === 'diurno' ? 'var(--badge-bg)' : 'var(--bg-card)',
+                  borderColor: currentMode === 'diurno' ? 'var(--accent-highlight)' : 'var(--border-base)',
+                  boxShadow: currentMode === 'diurno' ? '0 0 0 1px var(--accent-highlight)' : undefined,
+                }}
               >
-                <div className="p-2 rounded-lg bg-amber-900/40 border border-amber-600/50 text-amber-300 shrink-0 mt-0.5">
-                  <Sun className="w-4 h-4" />
-                </div>
-                <div className="min-w-0 flex-grow">
-                  <div className="flex items-center justify-between">
-                    <span className="font-cinzel text-xs font-bold text-amber-200">
-                      Modo Diurno
+                <Sun className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--accent-highlight)' }} />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="font-cinzel text-xs font-bold" style={{ color: 'var(--text-primary)' }}>
+                      Diurno
                     </span>
                     {currentMode === 'diurno' && (
-                      <Check className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                      <Check className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-highlight)' }} />
                     )}
                   </div>
-                  <p className="text-[11px] text-stone-400 font-crimson mt-0.5 leading-snug">
-                    Tons de pergaminho antigo e papiro. Sem branco ofuscante!
+                  <p className="text-[11px] font-crimson mt-0.5 leading-snug" style={{ color: 'var(--text-muted)' }}>
+                    Pergaminho e papéis suaves sem ofuscar.
                   </p>
                 </div>
               </button>
             </div>
-          </div>
 
-          <label className="flex items-center gap-3 min-h-12 text-sm border border-stone-700 rounded-lg p-3">
-            <input type="checkbox" aria-label="Seguir aparência do sistema" className="w-5 h-5" checked={settings.followSystem !== false} onChange={event => {
-              const followSystem = event.target.checked;
-              const mode = followSystem ? getSystemThemeMode() : settings.mode;
-              onUpdateSettings({ ...settings, followSystem, mode, theme: mode === 'diurno' ? settings.dayTheme : settings.nightTheme });
-            }} />
-            Seguir aparência do sistema
-          </label>
-          {/* Section 1: Themes / Palettes of the selected mode */}
-          <div className="space-y-2.5">
-            <div className="flex items-center justify-between">
-              <label className="font-cinzel text-xs font-bold text-amber-300 flex items-center gap-1.5 uppercase tracking-wider">
-                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                Paletas Temáticas ({currentMode === 'diurno' ? 'Diurnas' : 'Noturnas'})
-              </label>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {currentThemes.map((opt) => {
-                const isSelected = settings.theme === opt.id;
-                return (
-                  <button
-                    key={opt.id}
-                    onClick={() => handleSelectTheme(opt.id, opt.mode)}
-                    className={`p-3 rounded-xl border text-left transition-all relative flex flex-col justify-between ${
-                      isSelected
-                        ? 'border-amber-500 bg-amber-950/40 ring-1 ring-amber-500 shadow-md shadow-amber-950/50'
-                        : 'border-stone-800 bg-stone-900/70 hover:border-stone-700 hover:bg-stone-900'
-                    }`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-1.5">
-                        <div className="flex items-center gap-2">
-                          {/* Rich Mini Swatch with 3 color layers */}
-                          <div 
-                            className="w-5 h-5 rounded-md border flex items-center justify-center overflow-hidden shadow-inner shrink-0"
-                            style={{ backgroundColor: opt.bgHex, borderColor: opt.borderHex }}
-                            title={`Fundo: ${opt.bgHex}, Borda: ${opt.borderHex}`}
-                          >
-                            <span 
-                              className="text-[10px] font-bold font-mono" 
-                              style={{ color: opt.textHex }}
-                            >
-                              Aa
-                            </span>
-                          </div>
-                          <span className={`font-cinzel text-xs font-bold ${isSelected ? 'text-amber-200' : 'text-stone-300'}`}>
-                            {opt.name}
-                          </span>
-                        </div>
-                        {isSelected && (
-                          <span className="text-amber-400">
-                            <Check className="w-3.5 h-3.5" />
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="text-[10px] uppercase font-mono tracking-wider text-amber-500/80 mb-1">
-                        {opt.badge}
-                      </div>
-
-                      <p className="text-[11px] text-stone-400 font-crimson leading-tight">
-                        {opt.description}
-                      </p>
-                    </div>
-
-                    {/* Color chip preview bar */}
-                    <div className="flex items-center gap-1.5 mt-2.5 pt-2 border-t border-stone-800/60 text-[10px] text-stone-500 font-mono">
-                      <span>Amostra:</span>
-                      <div className="flex items-center gap-1">
-                        <span className="w-3 h-3 rounded-full border border-black/30" style={{ backgroundColor: opt.bgHex }} />
-                        <span className="w-3 h-3 rounded-full border border-black/30" style={{ backgroundColor: opt.borderHex }} />
-                        <span className="w-3 h-3 rounded-full border border-black/30" style={{ backgroundColor: opt.textHex }} />
-                      </div>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Section 2: Typography Selection */}
-          <div className="space-y-2.5">
-            <label className="font-cinzel text-xs font-bold text-amber-300 flex items-center gap-1.5 uppercase tracking-wider">
-              <Type className="w-3.5 h-3.5 text-amber-400" />
-              Estilo de Tipografia
+            <label
+              className="flex items-center gap-3 min-h-11 text-xs rounded-xl border px-3 py-2 cursor-pointer"
+              style={{
+                borderColor: 'var(--border-base)',
+                backgroundColor: 'var(--bg-card)',
+                color: 'var(--text-secondary)',
+              }}
+            >
+              <input
+                type="checkbox"
+                aria-label="Seguir aparência do sistema"
+                className="w-4 h-4"
+                checked={settings.followSystem !== false}
+                onChange={(event) => {
+                  const followSystem = event.target.checked;
+                  const mode = followSystem ? getSystemThemeMode() : settings.mode;
+                  onUpdateSettings({ ...settings, followSystem, mode });
+                }}
+              />
+              <span>Seguir automaticamente o modo claro/escuro do aparelho</span>
             </label>
-            <div className="grid grid-cols-1 gap-2">
+          </div>
+
+          {/* Eixo 2: 20 Temas agrupados */}
+          <div className="space-y-4">
+            <span
+              className="font-cinzel text-xs font-bold flex items-center gap-1.5 uppercase tracking-wider"
+              style={{ color: 'var(--accent-title)' }}
+            >
+              <Sparkles className="w-3.5 h-3.5" style={{ color: 'var(--accent-highlight)' }} />
+              2. Tema Visual ({THEME_PALETTES.length} paletas — mantém sua iluminação)
+            </span>
+
+            {THEME_GROUPS.map((groupName) => {
+              const items = THEME_PALETTES.filter((item) => item.group === groupName);
+              return (
+                <section key={groupName} className="space-y-2">
+                  <h3
+                    className="flex items-center gap-1.5 text-[11px] font-cinzel font-bold uppercase tracking-wider"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    <Layers className="w-3.5 h-3.5" style={{ color: 'var(--accent-highlight)' }} />
+                    {groupName}
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {items.map((opt) => {
+                      const isSelected = settings.palette === opt.id;
+                      const previewTokens = currentMode === 'diurno' ? opt.light : opt.dark;
+                      const illustrated = hasIllustratedSkin(opt.id);
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          aria-pressed={isSelected}
+                          onClick={() => handleSelectPalette(opt.id)}
+                          className="p-2.5 rounded-xl border text-left transition-all flex items-start gap-2.5"
+                          style={{
+                            backgroundColor: isSelected ? 'var(--badge-bg)' : 'var(--bg-card)',
+                            borderColor: isSelected ? 'var(--accent-highlight)' : 'var(--border-base)',
+                            boxShadow: isSelected ? '0 0 0 1px var(--accent-highlight)' : undefined,
+                          }}
+                        >
+                          <div
+                            className="w-9 h-9 rounded-lg border flex items-center justify-center shrink-0 shadow-inner"
+                            style={{
+                              backgroundColor: previewTokens.bgApp,
+                              borderColor: opt.swatch,
+                            }}
+                            aria-hidden="true"
+                          >
+                            <span
+                              className="w-3.5 h-3.5 rounded-full"
+                              style={{ backgroundColor: opt.swatch }}
+                            />
+                            <span
+                              className="w-2.5 h-2.5 rounded-full -ml-1 border border-black/20"
+                              style={{ backgroundColor: opt.swatchSecondary }}
+                            />
+                          </div>
+
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center justify-between gap-1">
+                              <span
+                                className="font-cinzel text-xs font-bold truncate"
+                                style={{ color: isSelected ? 'var(--accent-title)' : 'var(--text-primary)' }}
+                              >
+                                {opt.label}
+                              </span>
+                              {isSelected && (
+                                <Check className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-highlight)' }} />
+                              )}
+                            </div>
+                            <p
+                              className="text-[11px] font-crimson leading-snug line-clamp-1"
+                              style={{ color: 'var(--text-muted)' }}
+                            >
+                              {opt.desc}
+                            </p>
+                            <div className="flex items-center gap-1.5 mt-1 flex-wrap">
+                              <span
+                                className="text-[10px] font-mono"
+                                style={{ color: 'var(--text-dim)' }}
+                              >
+                                {opt.settingsHint}
+                              </span>
+                              {opt.id !== 'limpo' && (
+                                <span
+                                  className="text-[9px] font-mono px-1.5 py-0.5 rounded border"
+                                  style={{
+                                    borderColor: 'var(--border-subtle)',
+                                    color: 'var(--text-secondary)',
+                                    backgroundColor: 'var(--bg-surface)',
+                                  }}
+                                >
+                                  {illustrated ? 'Ilustrado' : 'Vetorial'}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </section>
+              );
+            })}
+          </div>
+
+          {/* Tipografia */}
+          <div className="space-y-2">
+            <span
+              className="font-cinzel text-xs font-bold flex items-center gap-1.5 uppercase tracking-wider"
+              style={{ color: 'var(--accent-title)' }}
+            >
+              <Type className="w-3.5 h-3.5" style={{ color: 'var(--accent-highlight)' }} />
+              3. Estilo de Tipografia
+            </span>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               {FONT_OPTIONS.map((opt) => {
                 const isSelected = settings.fontFamily === opt.id;
                 return (
                   <button
                     key={opt.id}
+                    type="button"
+                    aria-pressed={isSelected}
                     onClick={() => onUpdateSettings({ ...settings, fontFamily: opt.id })}
-                    className={`p-2.5 px-3 rounded-xl border text-left transition-all flex items-center justify-between ${
-                      isSelected
-                        ? 'border-amber-500 bg-amber-950/40 ring-1 ring-amber-500'
-                        : 'border-stone-800 bg-stone-900/70 hover:border-stone-700 hover:bg-stone-900'
-                    }`}
+                    className="p-2.5 rounded-xl border text-left transition-all"
+                    style={{
+                      backgroundColor: isSelected ? 'var(--badge-bg)' : 'var(--bg-card)',
+                      borderColor: isSelected ? 'var(--accent-highlight)' : 'var(--border-base)',
+                    }}
                   >
-                    <div>
-                      <div className="font-cinzel text-xs font-bold text-stone-200">
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="font-cinzel text-xs font-bold" style={{ color: 'var(--text-primary)' }}>
                         {opt.name}
-                      </div>
-                      <div className="text-[11px] text-stone-400 font-crimson">
-                        {opt.description}
-                      </div>
-                    </div>
-                    {isSelected && (
-                      <span className="text-amber-400 shrink-0 ml-2">
-                        <Check className="w-4 h-4" />
                       </span>
-                    )}
+                      {isSelected && (
+                        <Check className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent-highlight)' }} />
+                      )}
+                    </div>
+                    <div className="text-[11px] font-crimson mt-0.5 leading-snug" style={{ color: 'var(--text-muted)' }}>
+                      {opt.description}
+                    </div>
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Section 3: Text Scale / Reading Distance */}
-          <div className="space-y-2.5">
-            <label className="font-cinzel text-xs font-bold text-amber-300 flex items-center gap-1.5 uppercase tracking-wider">
-              <span>📏</span>
-              Escala de Leitura (Distância da Mesa)
-            </label>
+          {/* Escala */}
+          <div className="space-y-2">
+            <span
+              className="font-cinzel text-xs font-bold block uppercase tracking-wider"
+              style={{ color: 'var(--accent-title)' }}
+            >
+              4. Escala de Leitura (Distância da Mesa)
+            </span>
             <div className="grid grid-cols-3 gap-2">
               {FONT_SIZE_OPTIONS.map((opt) => {
                 const isSelected = settings.fontSize === opt.id;
                 return (
                   <button
                     key={opt.id}
+                    type="button"
+                    aria-pressed={isSelected}
                     onClick={() => onUpdateSettings({ ...settings, fontSize: opt.id })}
-                    className={`p-2 rounded-xl border text-center transition-all ${
-                      isSelected
-                        ? 'border-amber-500 bg-amber-950/50 ring-1 ring-amber-500 text-amber-200 font-bold'
-                        : 'border-stone-800 bg-stone-900/70 text-stone-400 hover:text-stone-200 hover:bg-stone-900'
-                    }`}
+                    className="p-2 rounded-xl border text-center transition-all"
+                    style={{
+                      backgroundColor: isSelected ? 'var(--badge-bg)' : 'var(--bg-card)',
+                      borderColor: isSelected ? 'var(--accent-highlight)' : 'var(--border-base)',
+                      color: isSelected ? 'var(--accent-title)' : 'var(--text-secondary)',
+                    }}
                   >
-                    <div className="text-xs font-cinzel">{opt.name}</div>
-                    <div className="text-[10px] text-stone-500 font-mono mt-0.5">{opt.scale}</div>
+                    <div className="text-xs font-cinzel font-bold">{opt.name}</div>
+                    <div className="text-[10px] font-mono mt-0.5" style={{ color: 'var(--text-dim)' }}>
+                      {opt.scale}
+                    </div>
                   </button>
                 );
               })}
             </div>
           </div>
-
         </div>
 
-        {/* Modal Footer */}
-        <div className="pt-4 border-t border-stone-800 flex items-center justify-between shrink-0">
-          <div className="text-[11px] text-stone-400 font-crimson">
-            Ativo: <strong className="text-amber-300 font-cinzel">{THEME_OPTIONS.find(t => t.id === settings.theme)?.name}</strong> ({settings.mode === 'diurno' ? 'Modo Diurno' : 'Modo Noturno'})
+        {/* Rodapé */}
+        <div
+          className="relative pt-4 border-t flex items-center justify-between gap-2 shrink-0 flex-wrap"
+          style={{ borderColor: 'var(--border-base)' }}
+        >
+          <div className="text-xs font-crimson" style={{ color: 'var(--text-muted)' }}>
+            Ativo:{' '}
+            <strong className="font-cinzel" style={{ color: 'var(--accent-title)' }}>
+              {activePaletteMeta.label}
+            </strong>{' '}
+            ({currentMode === 'diurno' ? 'Diurno' : 'Noturno'})
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="px-5 py-2 bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-stone-950 font-cinzel font-bold text-xs rounded-xl shadow-md shadow-amber-900/30 transition-all"
+            className="min-h-11 px-5 py-2 font-cinzel font-bold text-xs rounded-xl shadow-md transition-all"
+            style={{
+              backgroundColor: 'var(--accent-highlight)',
+              color: currentMode === 'diurno' ? '#ffffff' : '#14100c',
+            }}
           >
             Concluir
           </button>
         </div>
-
       </div>
     </div>
   );

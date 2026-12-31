@@ -23,6 +23,8 @@ import {
 } from '../services/customMonsterService';
 import { Monster, DiceRollResult, ParsedAttack } from '../types';
 import type { PdfTemplate, PdfTheme } from '../services/pdfService';
+import { THEME_GROUPS, THEME_PALETTES } from '../services/themeService';
+import { useThemeSkin } from '../services/themeSkins';
 import { MAX_BACKUP_BYTES } from '../services/backupValidation';
 import { rollTrait } from '../services/diceService';
 import { DiceRollerModal } from './DiceRollerModal';
@@ -73,10 +75,11 @@ import {
   FolderTree,
   AlignLeft,
   Mic,
-  MicOff
+  MicOff,
+  Maximize2
 } from 'lucide-react';
 
-export const FALLBACK_MONSTER_IMAGE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' width='400' height='300'%3E%3Crect width='400' height='300' fill='%231c1917'/%3E%3Cpath d='M200 60 L240 120 L310 130 L260 180 L270 250 L200 210 L130 250 L140 180 L90 130 L160 120 Z' fill='%23d97706' fill-opacity='0.25' stroke='%23d97706' stroke-width='3'/%3E%3Ccircle cx='200' cy='155' r='45' fill='%23292524' stroke='%23f59e0b' stroke-width='2'/%3E%3Cpath d='M185 150 Q200 130 215 150 Q200 185 185 150' fill='%23f59e0b'/%3E%3Ctext x='200' y='275' font-family='sans-serif' font-size='14' font-weight='bold' fill='%23a8a29e' text-anchor='middle'%3ESWADE BESTIARY%3C/text%3E%3C/svg%3E";
+export const FALLBACK_MONSTER_IMAGE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' width='400' height='400'%3E%3Crect width='400' height='400' fill='%23102820'/%3E%3Crect x='24' y='24' width='352' height='352' rx='24' fill='none' stroke='%23C5A968' stroke-opacity='0.35' stroke-width='2'/%3E%3Cpath d='M120 175Q160 120 200 120Q240 120 280 175Q240 230 200 230Q160 230 120 175Z' fill='%23173A2D' stroke='%23C5A968' stroke-width='3'/%3E%3Cpath d='M145 175Q175 140 200 140Q225 140 255 175Q225 210 200 210Q175 210 145 175Z' fill='%23F1B951' fill-opacity='0.85'/%3E%3Cpath d='M200 140Q224 175 200 210Q176 175 200 140Z' fill='%23102820'/%3E%3Ccircle cx='186' cy='162' r='6' fill='%23FFF3CC'/%3E%3Cpath d='M110 262Q155 245 200 268Q245 245 290 262L290 302Q245 286 200 310Q155 286 110 302Z' fill='%23C5A968' fill-opacity='0.28' stroke='%23C5A968' stroke-opacity='0.6' stroke-width='2'/%3E%3C/svg%3E";
 
 type DisplayMode = 'alphabetical' | 'cards' | 'table' | 'by-race';
 
@@ -178,9 +181,9 @@ const PrintModal: React.FC<{
         )}
 
         {/* Style Selector */}
-        <div className="mb-4">
-          <span className="text-[11px] font-cinzel font-bold uppercase tracking-wider text-stone-400 block mb-1.5">
-            Estilo do Documento
+        <div className="mb-4 space-y-2">
+          <span className="text-[11px] font-cinzel font-bold uppercase tracking-wider text-stone-400 block">
+            Estilo do Documento (independente do app)
           </span>
           <div className="grid grid-cols-2 gap-2">
             <button
@@ -206,6 +209,25 @@ const PrintModal: React.FC<{
               Grimório Sombrio
             </button>
           </div>
+          <label className="block text-[11px] text-stone-400">
+            Ou escolha qualquer uma das 20 paletas (papel claro p/ impressão):
+            <select
+              aria-label="Paleta temática do PDF"
+              value={pdfTheme}
+              onChange={(e) => setPdfTheme(e.target.value as PdfTheme)}
+              className="mt-1 w-full min-h-[42px] rounded-lg border border-stone-700 bg-stone-950 px-2.5 text-xs text-stone-200"
+            >
+              <option value="parchment">Pergaminho Clássico (Padrão)</option>
+              <option value="grimorio">Grimório Sombrio (Digital)</option>
+              {THEME_GROUPS.map((group) => (
+                <optgroup key={group} label={group}>
+                  {THEME_PALETTES.filter((p) => p.group === group).map((p) => (
+                    <option key={p.id} value={p.id}>{p.label}</option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </label>
         </div>
 
         <p className="text-stone-400 text-xs mb-3">
@@ -486,6 +508,25 @@ const SingleMonsterPdfModal: React.FC<{
               </p>
             </button>
           </div>
+          <label className="block text-[11px] text-stone-400 pt-1">
+            Ou escolha uma das 20 paletas (independente do app):
+            <select
+              aria-label="Paleta temática do PDF da criatura"
+              value={pdfTheme}
+              onChange={(e) => setPdfTheme(e.target.value as PdfTheme)}
+              className="mt-1 w-full min-h-[44px] rounded-lg border border-stone-700 bg-stone-950 px-2.5 text-xs text-stone-200"
+            >
+              <option value="parchment">Pergaminho Clássico (Padrão)</option>
+              <option value="grimorio">Grimório Sombrio (Digital)</option>
+              {THEME_GROUPS.map((group) => (
+                <optgroup key={group} label={group}>
+                  {THEME_PALETTES.filter((p) => p.group === group).map((p) => (
+                    <option key={p.id} value={p.id}>{p.label}</option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </label>
         </div>
 
         {/* Hide Secrets Toggle */}
@@ -565,12 +606,17 @@ const MonsterDetail: React.FC<{
   onRoll: (title: string, formula: string, isWildCard: boolean) => void;
   isPlayerView?: boolean;
 }> = ({ monster, onBack, onEdit, onDuplicate, onDelete, isFavorite, onToggleFavorite, onRoll, isPlayerView = false }) => {
+  const themeSkin = useThemeSkin();
   const [chosenAttack, setChosenAttack] = useState<{attack:ParsedAttack;damageOnly:boolean}|null>(null);
   const attacks = useMemo(() => getMonsterAttacks(monster), [monster]);
   const [showExportPdfModal, setShowExportPdfModal] = useState(false);
   const [showDetailTools, setShowDetailTools] = useState(false);
   const [showDeleteConfirmation, setShowDeleteConfirmation] = useState(false);
+  const [showArtLightbox, setShowArtLightbox] = useState(false);
+  const [showNameInLightbox, setShowNameInLightbox] = useState(false);
+  const lightboxRef = useDialogAccessibility(showArtLightbox);
   useBackNavigation(showDetailTools, () => setShowDetailTools(false));
+  useBackNavigation(showArtLightbox, () => setShowArtLightbox(false), 140);
 
   const [isShaken, setIsShaken] = useState(false);
   const [wounds, setWounds] = useState(0);
@@ -592,7 +638,13 @@ const MonsterDetail: React.FC<{
   };
 
   return (
-    <div className="bg-stone-950 border border-stone-800 rounded-xl shadow-2xl overflow-hidden ring-1 ring-amber-900/30">
+    <div className={`relative bg-stone-950 border rounded-xl shadow-2xl overflow-hidden ${monster.isWildCard && !monster.referenceOnly ? 'theme-wildcard-frame' : 'border-stone-800 ring-1 ring-amber-900/30'}`}>
+      {themeSkin?.cornerTl && (
+        <img src={themeSkin.cornerTl} alt="" aria-hidden="true" className="no-print pointer-events-none select-none absolute top-14 -left-2 w-16 sm:w-24 z-10 drop-shadow-sm" />
+      )}
+      {themeSkin?.cornerTr && (
+        <img src={themeSkin.cornerTr} alt="" aria-hidden="true" className="no-print pointer-events-none select-none absolute top-14 -right-2 w-16 sm:w-24 z-10 drop-shadow-sm" />
+      )}
       
       {/* Top Bar with Navigation & Actions */}
       <div className="bg-stone-900/90 border-b border-stone-800 p-3 sm:px-6 flex flex-wrap justify-between items-center gap-3">
@@ -628,7 +680,13 @@ const MonsterDetail: React.FC<{
           
           {/* Portrait Image */}
           {monster.imageUrl !== '/book-creature.svg' && <div className="monster-portrait md:col-span-4 relative group">
-            <div className="relative rounded-xl overflow-hidden border-2 border-amber-900/60 shadow-xl bg-stone-900">
+            <button
+              type="button"
+              onClick={() => setShowArtLightbox(true)}
+              aria-label={`Ampliar arte de ${monster.name} para os jogadores`}
+              title="Toque para exibir apenas a arte aos jogadores"
+              className="theme-portrait-frame relative block w-full rounded-xl overflow-hidden shadow-xl bg-stone-900 text-left focus-visible:outline-2 focus-visible:outline-amber-400"
+            >
               <img loading="lazy" decoding="async"
                 src={monster.imageUrl}
                 alt={monster.name}
@@ -643,7 +701,7 @@ const MonsterDetail: React.FC<{
               {/* Badge for Wild Card or Extra */}
               <div className="absolute top-3 left-3">
                 {monster.referenceOnly ? (
-                  <span className="text-xs text-amber-200">Referência</span>
+                  <span className="text-xs font-cinzel bg-black/65 text-amber-200 px-2.5 py-1 rounded-md border border-dashed border-amber-400/70">Referência</span>
                 ) : monster.isWildCard ? (
                   <span className="bg-amber-500 text-stone-950 font-cinzel font-bold text-xs px-2.5 py-1 rounded-md shadow-lg flex items-center gap-1.5 border border-amber-300">
                     <Skull className="w-3.5 h-3.5" />
@@ -656,11 +714,16 @@ const MonsterDetail: React.FC<{
                 )}
               </div>
 
+              {/* Player fullscreen art hint */}
+              <span className="absolute top-3 right-3 inline-flex items-center justify-center w-9 h-9 rounded-lg bg-black/65 border border-white/25 text-white backdrop-blur-sm">
+                <Maximize2 className="w-4 h-4" />
+              </span>
+
               {/* Sourcebook tag */}
               <div className="absolute bottom-3 left-3 text-[11px] text-stone-300 font-cinzel bg-black/60 px-2 py-0.5 rounded backdrop-blur-sm border border-stone-700">
                 {sourcebookLabel(monster.sourcebook)}
               </div>
-            </div>
+            </button>
           </div>}
 
           {/* Title & Core Details */}
@@ -671,32 +734,32 @@ const MonsterDetail: React.FC<{
                   {monster.name}
                 </h1>
               </div>
-              <p className="text-sm text-stone-400 mt-2 flex flex-wrap items-center gap-2"><BookOpen className="w-4 h-4" />{sourcebookLabel(monster.sourcebook)} · {monster.referenceOnly ? 'Referência / modelo' : monster.isWildCard ? 'Carta Selvagem' : 'Extra'}</p>
+              <p className="text-sm text-stone-400 mt-2 flex flex-wrap items-center gap-2"><BookOpen className="w-4 h-4" />{sourcebookLabel(monster.sourcebook)} · {monster.referenceOnly ? 'Referência / modelo' : monster.isWildCard ? 'Carta Selvagem (3 Ferimentos · d6 Selvagem)' : 'Extra (1 Ferimento)'}</p>
               <p className="text-stone-400 font-crimson text-base sm:text-lg italic mt-1">
                 {monster.archetype !== 'Ficha do livro' ? monster.archetype : ''}{monster.race !== 'Não especificada' ? ` · ${monster.race}` : ''}
               </p>
             </div>
 
-            {/* Quick Combat Vital Stats Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 bg-stone-900/90 p-3 sm:p-4 rounded-xl border border-stone-800">
-              <div className="text-center bg-stone-950/60 sm:bg-transparent p-2 sm:p-0 rounded-lg sm:rounded-none border border-stone-800/80 sm:border-0 sm:border-r sm:border-stone-800">
-                <ReferenceTerm term="Aparar" kind="rule" sourcebook={monster.sourcebook}><span className="text-[11px] uppercase tracking-wider text-stone-400 font-cinzel">Aparar (Parry)</span></ReferenceTerm>
-                <div className="font-cinzel text-2xl font-bold text-amber-300 font-mono-dice">{monster.parry}</div>
+            {/* Quick Combat Vital Stats Bar with SWADE Shields */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-stone-900/90 p-3 sm:p-4 rounded-xl border border-stone-800 items-center justify-items-center">
+              <div className="theme-swade-shield text-center">
+                <ReferenceTerm term="Aparar" kind="rule" sourcebook={monster.sourcebook}><span className="text-[10px] uppercase tracking-wider text-stone-300 font-cinzel font-bold">Aparar</span></ReferenceTerm>
+                <div className="font-cinzel text-2xl font-black text-amber-200 font-mono-dice leading-tight">{monster.parry}</div>
               </div>
-              <div className="text-center bg-stone-950/60 sm:bg-transparent p-2 sm:p-0 rounded-lg sm:rounded-none border border-stone-800/80 sm:border-0 sm:border-r sm:border-stone-800">
-                <ReferenceTerm term="Resistência" kind="rule" sourcebook={monster.sourcebook}><span className="text-[11px] uppercase tracking-wider text-stone-400 font-cinzel">Resistência</span></ReferenceTerm>
-                <div className="font-cinzel text-2xl font-bold text-amber-300 font-mono-dice">{monster.toughness}</div>
+              <div className="theme-swade-shield theme-swade-shield--tough text-center">
+                <ReferenceTerm term="Resistência" kind="rule" sourcebook={monster.sourcebook}><span className="text-[10px] uppercase tracking-wider text-stone-300 font-cinzel font-bold">Resist.</span></ReferenceTerm>
+                <div className="font-cinzel text-xl font-black text-amber-200 font-mono-dice leading-tight">{monster.toughness}</div>
               </div>
-              <div className="text-center bg-stone-950/60 sm:bg-transparent p-2 sm:p-0 rounded-lg sm:rounded-none border border-stone-800/80 sm:border-0 sm:border-r sm:border-stone-800">
-                <ReferenceTerm term="Movimentação" kind="rule" sourcebook={monster.sourcebook}><span className="text-[11px] uppercase tracking-wider text-stone-400 font-cinzel">Movimentação</span></ReferenceTerm>
-                <div className="font-cinzel text-2xl font-bold text-amber-300 font-mono-dice flex items-center justify-center gap-1">
+              <div className="text-center bg-stone-950/60 w-full p-2.5 rounded-xl border border-stone-800/80">
+                <ReferenceTerm term="Movimentação" kind="rule" sourcebook={monster.sourcebook}><span className="text-[10px] uppercase tracking-wider text-stone-400 font-cinzel">Movimentação</span></ReferenceTerm>
+                <div className="font-cinzel text-xl font-bold text-amber-300 font-mono-dice flex items-center justify-center gap-1 mt-0.5">
                   <Footprints className="w-4 h-4 text-stone-400" />
                   {monster.movement}
                 </div>
               </div>
-              <div className="text-center bg-stone-950/60 sm:bg-transparent p-2 sm:p-0 rounded-lg sm:rounded-none border border-stone-800/80 sm:border-0">
-                <ReferenceTerm term="Tamanho" kind="rule" sourcebook={monster.sourcebook}><span className="text-[11px] uppercase tracking-wider text-stone-400 font-cinzel">Tamanho</span></ReferenceTerm>
-                <div className="font-cinzel text-2xl font-bold text-amber-300 font-mono-dice">
+              <div className="text-center bg-stone-950/60 w-full p-2.5 rounded-xl border border-stone-800/80">
+                <ReferenceTerm term="Tamanho" kind="rule" sourcebook={monster.sourcebook}><span className="text-[10px] uppercase tracking-wider text-stone-400 font-cinzel">Tamanho</span></ReferenceTerm>
+                <div className="font-cinzel text-xl font-bold text-amber-300 font-mono-dice mt-0.5">
                   {monster.size !== undefined ? (monster.size > 0 ? `+${monster.size}` : monster.size) : '0'}
                 </div>
               </div>
@@ -922,6 +985,57 @@ const MonsterDetail: React.FC<{
         </div>
 
       </div>
+
+      {themeSkin?.cornerBl && (
+        <img src={themeSkin.cornerBl} alt="" aria-hidden="true" className="no-print pointer-events-none select-none absolute bottom-0 left-0 w-24 sm:w-32 z-10 drop-shadow-sm" />
+      )}
+      {themeSkin?.cornerBr && (
+        <img src={themeSkin.cornerBr} alt="" aria-hidden="true" className="no-print pointer-events-none select-none absolute bottom-0 right-0 w-24 sm:w-32 z-10 drop-shadow-sm" />
+      )}
+
+      {showArtLightbox && (
+        <div
+          ref={lightboxRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Arte de ${monster.name}`}
+          tabIndex={-1}
+          className="fixed inset-0 z-[130] bg-black/95 flex flex-col items-center justify-center p-4 gap-4"
+          onClick={() => setShowArtLightbox(false)}
+        >
+          <div className="absolute top-4 right-4 left-4 flex items-center justify-between gap-3 pt-safe" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              onClick={() => setShowNameInLightbox((v) => !v)}
+              className="min-h-11 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs font-cinzel flex items-center gap-2"
+            >
+              {showNameInLightbox ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              {showNameInLightbox ? 'Ocultar nome' : 'Mostrar nome'}
+            </button>
+            <button
+              type="button"
+              aria-label="Fechar visualização da arte"
+              onClick={() => setShowArtLightbox(false)}
+              className="min-h-11 min-w-11 flex items-center justify-center rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+          <img
+            src={monster.imageUrl}
+            alt={showNameInLightbox ? monster.name : 'Ilustração da criatura'}
+            referrerPolicy="no-referrer"
+            className="max-h-[78dvh] max-w-[94vw] object-contain rounded-xl shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+            onError={(e) => { e.currentTarget.src = FALLBACK_MONSTER_IMAGE; }}
+          />
+          {showNameInLightbox && (
+            <p className="font-cinzel text-lg sm:text-2xl font-bold text-amber-200 text-center break-words max-w-xl" onClick={(e) => e.stopPropagation()}>
+              {monster.name}
+            </p>
+          )}
+        </div>
+      )}
 
       {/* Styled Single Monster PDF Export Modal */}
       <ConfirmDialog open={showDeleteConfirmation} title="Excluir criatura?" message={`Deseja excluir ${monster.name} deste aparelho? Exporte um backup se quiser guardar esta ficha.`} confirmLabel="Excluir criatura" onCancel={() => setShowDeleteConfirmation(false)} onConfirm={() => onDelete(monster.id)} />
