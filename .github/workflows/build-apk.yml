@@ -83,7 +83,7 @@ jobs:
           name: bestiario-de-lendas-debug-${{ github.run_number }}
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 3
 
       - name: Resumo
         env:
