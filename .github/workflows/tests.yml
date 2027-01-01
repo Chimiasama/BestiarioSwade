@@ -1,0 +1,108 @@
+name: Testes e validação
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Testes, tipos e build web
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Configurar Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependências
+        id: dependencies
+        run: |
+          set -o pipefail
+          npm ci 2>&1 | tee "$RUNNER_TEMP/dependencies.log"
+
+      - name: Validar catálogo Python
+        id: python_tests
+        run: |
+          set -o pipefail
+          python3 -m unittest discover -s tests -v 2>&1 | tee "$RUNNER_TEMP/python-tests.log"
+
+      - name: Testar navegação
+        id: back_tests
+        run: |
+          set -o pipefail
+          npm run test:back 2>&1 | tee "$RUNNER_TEMP/back-tests.log"
+
+      - name: Testar modelos de monstros
+        id: templates_tests
+        run: |
+          set -o pipefail
+          npm run test:templates 2>&1 | tee "$RUNNER_TEMP/template-tests.log"
+
+      - name: Testar combate
+        id: combat_tests
+        run: |
+          set -o pipefail
+          npm run test:combat 2>&1 | tee "$RUNNER_TEMP/combat-tests.log"
+
+      - name: Testar referências
+        id: references_tests
+        run: |
+          set -o pipefail
+          npm run test:references 2>&1 | tee "$RUNNER_TEMP/reference-tests.log"
+
+      - name: Testar temas
+        id: themes_tests
+        run: |
+          set -o pipefail
+          npm run test:themes 2>&1 | tee "$RUNNER_TEMP/theme-tests.log"
+
+      - name: Verificar tipos TypeScript
+        id: types
+        run: |
+          set -o pipefail
+          npx --no-install tsc --noEmit 2>&1 | tee "$RUNNER_TEMP/types.log"
+
+      - name: Compilar aplicação web
+        id: build
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee "$RUNNER_TEMP/build.log"
+
+      - name: Resumir resultados
+        if: always()
+        env:
+          DEPENDENCIES_OUTCOME: ${{ steps.dependencies.outcome }}
+          PYTHON_OUTCOME: ${{ steps.python_tests.outcome }}
+          BACK_OUTCOME: ${{ steps.back_tests.outcome }}
+          TEMPLATES_OUTCOME: ${{ steps.templates_tests.outcome }}
+          COMBAT_OUTCOME: ${{ steps.combat_tests.outcome }}
+          REFERENCES_OUTCOME: ${{ steps.references_tests.outcome }}
+          THEMES_OUTCOME: ${{ steps.themes_tests.outcome }}
+          TYPES_OUTCOME: ${{ steps.types.outcome }}
+          BUILD_OUTCOME: ${{ steps.build.outcome }}
+        run: |
+          python3 .github/scripts/summarize-workflow-failures.py "Testes do Bestiário" \
+            --task "Instalar dependências" "$DEPENDENCIES_OUTCOME" "$RUNNER_TEMP/dependencies.log" \
+            --task "Catálogo Python" "$PYTHON_OUTCOME" "$RUNNER_TEMP/python-tests.log" \
+            --task "Navegação" "$BACK_OUTCOME" "$RUNNER_TEMP/back-tests.log" \
+            --task "Modelos de monstros" "$TEMPLATES_OUTCOME" "$RUNNER_TEMP/template-tests.log" \
+            --task "Combate" "$COMBAT_OUTCOME" "$RUNNER_TEMP/combat-tests.log" \
+            --task "Referências" "$REFERENCES_OUTCOME" "$RUNNER_TEMP/reference-tests.log" \
+            --task "Temas" "$THEMES_OUTCOME" "$RUNNER_TEMP/theme-tests.log" \
+            --task "Tipos TypeScript" "$TYPES_OUTCOME" "$RUNNER_TEMP/types.log" \
+            --task "Build web" "$BUILD_OUTCOME" "$RUNNER_TEMP/build.log" \
+            >> "$GITHUB_STEP_SUMMARY"
